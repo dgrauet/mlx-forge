@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.15](https://github.com/dgrauet/mlx-forge/compare/v0.4.14...v0.4.15) (2026-12-10)
+
+
+### Bug Fixes
+
+* **hunyuan3d-2.1:** write the upstream attention_head_dim for paint_unet ([#113](https://github.com/dgrauet/mlx-forge/issues/113)) ([e1823d5](https://github.com/dgrauet/mlx-forge/commit/e1823d5d5900a3a291a2ee84c6d70780d525016d))
+
 ## [0.4.14](https://github.com/dgrauet/mlx-forge/compare/v0.4.13...v0.4.14) (2026-10-28)
 
 
