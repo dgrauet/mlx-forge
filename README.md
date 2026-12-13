@@ -7,7 +7,7 @@ Convert, quantize, split, validate, and upload ML models for [Apple MLX](https:/
 ## Features
 
 - **Convert** PyTorch checkpoints to MLX format (safetensors, channels-last conv layout)
-- **Quantize** model weights to int4/int8 with selective layer targeting
+- **Quantize** model weights to 4, 5, 6 or 8 bits with selective layer targeting
 - **Split** large unified model files into per-component files for memory-constrained machines
 - **Validate** converted models: file structure, key naming, weight shapes, quantization integrity
 - **Upload** converted models to HuggingFace Hub with auto-derived repo naming, model cards, and collections
