@@ -57,7 +57,7 @@ class TestAddCommonConvertArgs:
 
     def test_rejects_unsupported_bit_width(self):
         with pytest.raises(SystemExit):
-            self._parse().parse_args(["--bits", "6"])
+            self._parse().parse_args(["--bits", "7"])
 
     def test_output_default_appears_in_help(self):
         output = next(a for a in self._parse()._actions if a.dest == "output")
@@ -80,7 +80,7 @@ def test_every_recipe_exposes_the_common_block(recipe_name: str):
     assert ns.bits == BITS_DEFAULT_OVERRIDES.get(recipe_name, 8)
 
     bits = next(a for a in parser._actions if a.dest == "bits")
-    assert bits.choices == [4, 8]
+    assert bits.choices == [4, 5, 6, 8]
 
 
 class TestLoadTorchStateDict:

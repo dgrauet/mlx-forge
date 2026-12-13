@@ -1,7 +1,7 @@
 """Generic quantization for MLX models.
 
-Quantizes selected weight tensors (typically Linear .weight matrices) to int4 or int8
-using MLX's affine quantization. Non-selected weights are kept in original precision.
+Quantizes selected weight tensors (typically Linear .weight matrices) to 4, 5, 6 or
+8 bits using MLX's affine quantization. Non-selected weights are kept in original precision.
 
 CRITICAL: Always materialize non-quantizable tensors BEFORE quantizing others.
 mx.quantize() triggers GPU work that can evict memory-mapped lazy tensor buffers,
@@ -89,7 +89,7 @@ def quantize_weights(
     Args:
         weights: Dict of weight key -> tensor. Emptied by this call — the
             caller must not use it afterward.
-        bits: Quantization bits (4 or 8).
+        bits: Quantization bits (4, 5, 6 or 8).
         group_size: Quantization group size.
         should_quantize: Predicate function (key, weight) -> bool.
 

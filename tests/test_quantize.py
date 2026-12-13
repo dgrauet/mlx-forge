@@ -1,8 +1,13 @@
 """Tests for quantization utilities."""
 
+import argparse
+
 import mlx.core as mx
+import pytest
 
 from mlx_forge import quantize as quantize_mod
+from mlx_forge.cli import build_parser
+from mlx_forge.convert import add_common_convert_args
 from mlx_forge.quantize import default_should_quantize, format_bytes, quantize_weights
 
 
@@ -94,6 +99,87 @@ class TestQuantizeWeightsMaterialization:
 
         unmaterialized = [k for k, v in result.items() if id(v) not in seen]
         assert unmaterialized == []
+
+
+class TestQuantizeWeightsBitWidths:
+    """Every bit-width the CLI offers packs and round-trips."""
+
+    @pytest.mark.parametrize("group_size", [32, 64, 128])
+    @pytest.mark.parametrize("bits", [4, 5, 6, 8])
+    def test_packs_and_round_trips(self, bits: int, group_size: int):
+        mx.random.seed(0)
+        out_features, in_features = 16, 384  # divisible by every group size
+        source = mx.random.normal((out_features, in_features))
+        value_range = (source.max() - source.min()).item()
+
+        result = quantize_weights(
+            {"layer.weight": source},
+            bits=bits,
+            group_size=group_size,
+            should_quantize=lambda k, w: True,
+        )
+
+        packed = result["layer.weight"]
+        assert packed.dtype == mx.uint32
+        # `bits`-wide values packed back to back into 32-bit words.
+        assert packed.shape == (out_features, in_features * bits // 32)
+        assert result["layer.scales"].shape == (out_features, in_features // group_size)
+        assert result["layer.biases"].shape == (out_features, in_features // group_size)
+
+        restored = mx.dequantize(
+            packed,
+            result["layer.scales"],
+            result["layer.biases"],
+            group_size=group_size,
+            bits=bits,
+        )
+        # A group spans at most the whole tensor's range, so one quantization
+        # step of that range bounds the error of any element.
+        max_error = mx.abs(restored - source).max().item()
+        assert max_error <= value_range / (2**bits - 1)
+
+    @pytest.mark.parametrize("bits", [5, 6])
+    def test_more_bits_is_more_accurate_than_int4(self, bits: int):
+        mx.random.seed(0)
+        source = mx.random.normal((16, 384))
+
+        def error(n_bits: int) -> float:
+            r = quantize_weights(
+                {"layer.weight": source},
+                bits=n_bits,
+                group_size=64,
+                should_quantize=lambda k, w: True,
+            )
+            restored = mx.dequantize(
+                r["layer.weight"], r["layer.scales"], r["layer.biases"], group_size=64, bits=n_bits
+            )
+            return mx.abs(restored - source).mean().item()
+
+        assert error(8) < error(bits) < error(4)
+
+
+class TestBitsChoices:
+    """`--bits` accepts 4/5/6/8 on both entry points and nothing else."""
+
+    @pytest.mark.parametrize("bits", [4, 5, 6, 8])
+    def test_quantize_command_accepts(self, bits: int):
+        args = build_parser().parse_args(["quantize", "model.safetensors", "--bits", str(bits)])
+        assert args.bits == bits
+
+    @pytest.mark.parametrize("bits", [4, 5, 6, 8])
+    def test_convert_args_accept(self, bits: int):
+        parser = argparse.ArgumentParser()
+        add_common_convert_args(parser, output_default="./out", quantize_help="Quantize")
+        assert parser.parse_args(["--bits", str(bits)]).bits == bits
+
+    @pytest.mark.parametrize("bits", [2, 3, 7, 16])
+    def test_unsupported_width_rejected(self, bits: int):
+        parser = argparse.ArgumentParser()
+        add_common_convert_args(parser, output_default="./out", quantize_help="Quantize")
+        with pytest.raises(SystemExit):
+            parser.parse_args(["--bits", str(bits)])
+        with pytest.raises(SystemExit):
+            build_parser().parse_args(["quantize", "model.safetensors", "--bits", str(bits)])
 
 
 class TestQuantizeWeightsConsumesInput:

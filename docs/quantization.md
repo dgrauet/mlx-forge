@@ -1,6 +1,6 @@
 # Quantization
 
-MLX Forge quantizes model weights from float16/float32 to int4 or int8 using MLX's affine quantization.
+MLX Forge quantizes model weights from float16/float32 to 4, 5, 6 or 8 bits using MLX's affine quantization.
 Each quantized weight is stored as three tensors: the packed integer data, per-group scales, and per-group biases.
 
 ## CLI Usage
@@ -18,7 +18,7 @@ mlx-forge quantize model.safetensors --output quantized.safetensors
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--bits` | `8` | Quantization bits (`4` or `8`) |
+| `--bits` | `8` | Quantization bits (`4`, `5`, `6` or `8`) |
 | `--group-size` | `64` | Number of elements sharing one scale/bias pair |
 | `--key-prefix` | *(all)* | Only quantize weight keys starting with this prefix |
 | `--output` | *(overwrite input)* | Output file path |
@@ -65,7 +65,7 @@ In this mode, the recipe controls which layers are quantized via its own predica
 
 At inference time, the weight is reconstructed: `W_float = W_int * scale + bias`.
 
-The packed integer data is stored as `uint32` arrays (multiple int4/int8 values packed per uint32).
+The packed integer data is stored as `uint32` arrays (`bits`-wide values packed back to back, so a row of `in_features` values takes `in_features * bits / 32` words).
 
 ## What Gets Quantized
 
@@ -159,7 +159,7 @@ For a quantized weight originally at key `layer.weight`:
 
 | Key | Content |
 |-----|---------|
-| `layer.weight` | Packed `uint32` data (int4 or int8 values) |
+| `layer.weight` | Packed `uint32` data (`bits`-wide values) |
 | `layer.scales` | Per-group scale factors (`float16`) |
 | `layer.biases` | Per-group bias/zero-point values (`float16`) |
 
@@ -184,8 +184,14 @@ Recipes may add extra fields to indicate which layers were targeted.
 |---------|------------|---------|----------|
 | int8, group_size=64 | ~2x | Minimal loss | **Recommended default** |
 | int8, group_size=128 | ~2x | Slightly lower | When memory is very tight |
+| int6, group_size=64 | ~2.7x | Between int8 and int4 | When int8 does not fit and int4 loses too much |
+| int5, group_size=64 | ~3.2x | Between int6 and int4 | Same trade-off, one step smaller |
 | int4, group_size=64 | ~4x | Noticeable loss | Extreme memory constraints |
 | int4, group_size=32 | ~4x | Better than g64 | Better int4 quality, larger scales overhead |
+
+5-bit and 6-bit packs need a loader that handles those widths: MLX's own
+`nn.QuantizedLinear` does, but a port that hard-codes 4 or 8 bits will not load
+them. Check the target port before publishing one.
 
 ## Model-Specific Guides
 
