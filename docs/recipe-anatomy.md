@@ -111,6 +111,7 @@ than invented keys.
 | `cogvideox-fun-v1.5-5b-inp` | alibaba-pai/CogVideoX-Fun-V1.5-5b-InP | safetensors | 3 | `--source` |
 | `void-model` | netflix/void-model | safetensors | 2 passes | `--source` |
 | `hunyuan3d-2.1` | tencent/Hunyuan3D-2.1 | `.ckpt` + `.bin` + safetensors | 2 stages × 3 | `--stage --source --dino-path` |
+| `direct3d-v3` | wushuang98/Direct3D-V3(-1.1) | safetensors (FP32) | 3 cascade stages; DINOv3 encoder referenced | `--variant --source` |
 | `ernie-image` | baidu/ERNIE-Image(-Turbo) | safetensors | 3 | `--variant --checkpoint` |
 | `ernie-image-pe` | baidu/ERNIE-Image-Turbo `/pe` | safetensors | 1 | `--checkpoint` |
 | `vjepa-2.1-vitl` | Meta CDN `.pt` (not on the Hub) | `.pt`, pickled wrapper | 2 | `--source` |
