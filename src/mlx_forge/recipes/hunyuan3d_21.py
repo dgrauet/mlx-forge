@@ -610,7 +610,9 @@ def _write_paint_config(output_dir: Path, args) -> None:
             "out_channels": 4,
             "block_out_channels": [320, 640, 1280, 1280],
             "cross_attention_dim": 1024,
-            "attention_head_dim": 8,
+            # Per-block head counts, as in upstream's unet/config.json (diffusers
+            # names the field attention_head_dim but uses it as num_heads).
+            "attention_head_dim": [5, 10, 20, 20],
             "pbr_settings": ["albedo", "mr"],
             "use_dual_stream": True,
         },
