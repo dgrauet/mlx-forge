@@ -4,7 +4,7 @@
 
 > MLX Forge converts the three cascade denoisers in a single pass: shape_transformers_512, shape_transformers_1024, shape_transformers_1536. The image encoder is **referenced**, not converted — see [Not converted](#not-converted).
 
-Status: **Experimental** — no MLX inference port consumes this layout yet.
+Status: **Experimental** — the 1.1 pack is consumed by the [Direct3D-V3-mlx](https://github.com/dgrauet/Direct3D-V3-mlx) port; the 1.0 pack and quantized packs have not been run through it.
 
 ## Quick Start
 
@@ -90,7 +90,7 @@ Upstream stores FP32 and casts every tensor to the pipeline's dtype when loading
 ## Not converted
 
 - **Image encoder** — `model_index.json` names `facebook/dinov3-vith16plus-pretrain-lvd1689m`, a gated repo under the DINOv3 licence. The pack records the reference (`config.json` → `image_encoder`) instead of redistributing it. Upstream concatenates the normed outputs of blocks 4, 8, 16 and 32 (1-based) into the conditioning tokens — 4 × 1280 = 5120, the denoisers' `context_dim`. That list lives in upstream's code (`DINO_FEATURE_LAYERS`), not in a config file, so it is recorded as `image_encoder_feature_layers`.
-- **VecShape** — the stage-1 coarse mesh generator lives in its own repo (`wushuang98/VecShape`) and gets its own recipe.
+- **VecShape** — the stage-1 coarse mesh generator lives in its own repo (`wushuang98/VecShape`) and has its own recipe: [vecshape](vecshape.md).
 - `assets/` — example inputs for the demo.
 
 ## Licence
@@ -101,4 +101,4 @@ MIT, as both upstream repos declare. The pack ships upstream's `LICENSE` next to
 
 Only Linear weights inside `blocks.N`: self- and cross-attention `to_q` / `to_k` / `to_v` / `out_proj`, both MLP Linears and `skip_linear` — about 70% of each stage's parameters. The patch and timestep embedders, the adaLN modulations, the norms and the whole decoder stay in half precision: the decoder writes SDF values directly, with no VAE downstream to absorb quantization error.
 
-The scope is unvalidated against a reference: until an MLX port exists, no quantized pack has been compared with upstream's output.
+The scope is unvalidated against a reference: no quantized pack has been compared with upstream's output yet.

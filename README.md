@@ -25,6 +25,7 @@ Convert, quantize, split, validate, and upload ML models for [Apple MLX](https:/
 | [VOID](https://huggingface.co/netflix/void-model) (Netflix dual-pass CogVideoX transformer) | `void-model` | Stable |
 | [Hunyuan3D 2.1](https://huggingface.co/tencent/Hunyuan3D-2.1) (3.3B shape DiT + 1.7B PBR paint UNet) | `hunyuan3d-2.1` | Stable |
 | [Direct3D-V3](https://huggingface.co/wushuang98/Direct3D-V3) (latent-free image-to-3D: 3 cascaded SDF voxel DiTs, releases 1.0 and 1.1) | `direct3d-v3` | Experimental |
+| [VecShape](https://huggingface.co/wushuang98/VecShape) (image to coarse mesh: vecset DiT + VAE decoder; stage 1 of Direct3D-V3) | `vecshape` | Experimental |
 | [ERNIE-Image](https://huggingface.co/baidu/ERNIE-Image) (8B text-to-image DiT) | `ernie-image` | Stable |
 | [ERNIE-Image Prompt Enhancer](https://huggingface.co/baidu/ERNIE-Image-Turbo/tree/main/pe) (3B Ministral3 CausalLM) | `ernie-image-pe` | Stable |
 | [V-JEPA 2.1 ViT-L](https://github.com/facebookresearch/vjepa2) (encoder + predictor, RoPE) | `vjepa-2.1-vitl` | Stable |
@@ -147,7 +148,7 @@ mlx_forge/
     ├── __init__.py  # Registry (AVAILABLE_RECIPES) + the contract every recipe must satisfy
     ├── ltx_23.py    # LTX-2.3: key mapping, config, validation
     ├── ernie_image.py  # ERNIE-Image: 8B single-stream text-to-image DiT
-    └── ...          # 13 recipes in total — see AVAILABLE_RECIPES
+    └── ...          # 14 recipes in total — see AVAILABLE_RECIPES
 ```
 
 Generic tools live at the top level. Model-specific logic lives in **recipes**. Adding support for a new model means creating a new recipe file.
@@ -256,6 +257,7 @@ Each recipe has its own detailed guide with architecture, key mapping, known got
 - [Matrix-Game 3.0](docs/models/matrix-game-3.0.md) — interactive world model: two DiT backbones, UMT5-XXL, three VAE variants
 - [Matrix-Game 4.0](docs/models/matrix-game-4.0.md) — scene-specialized causal video re-renderers (castle, ancient-egypt, racing) + TAEHV; T5/VAE referenced in the 3.0 pack
 - [Direct3D-V3](docs/models/direct3d-v3.md) — latent-free image-to-3D: three cascaded sparse SDF voxel DiTs (512/1024/1536), releases 1.0 and 1.1
+- [VecShape](docs/models/vecshape.md) — image to coarse mesh: vecset diffusion transformer + VAE decoder, the stage-1 generator of Direct3D-V3
 
 `ideogram-4`, `cogvideox-fun-v1.5-5b-inp`, `void-model` and `hunyuan3d-2.1` have no
 dedicated guide yet — run `mlx-forge convert <recipe> --dry-run` for their conversion
