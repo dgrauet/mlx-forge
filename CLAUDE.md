@@ -3,7 +3,7 @@
 ## Project Overview
 
 CLI tool to convert, quantize, split, and validate ML models for Apple MLX on Apple Silicon.
-Generic framework with model-specific "recipes" (13 supported).
+Generic framework with model-specific "recipes" (14 supported).
 
 ## Quick Start
 
@@ -46,6 +46,7 @@ src/mlx_forge/
     ├── cogvideox_fun_v1_5_5b_inp.py  # CogVideoX-Fun 1.5 5B (image-to-video)
     ├── hunyuan3d_21.py          # Hunyuan3D 2.1 (shape + paint stages)
     ├── direct3d_v3.py           # Direct3D-V3: 3 cascaded latent-free SDF voxel DiTs
+    ├── vecshape.py              # VecShape: vecset DiT + VAE decoder (Direct3D-V3 stage 1)
     ├── ernie_image.py           # ERNIE-Image (SFT + Turbo)
     ├── ernie_image_pe.py        # ERNIE-Image PE variant
     ├── vjepa_2_1_vitl.py        # V-JEPA 2.1 ViT-L (encoder + predictor)

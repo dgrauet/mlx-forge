@@ -112,6 +112,7 @@ than invented keys.
 | `void-model` | netflix/void-model | safetensors | 2 passes | `--source` |
 | `hunyuan3d-2.1` | tencent/Hunyuan3D-2.1 | `.ckpt` + `.bin` + safetensors | 2 stages × 3 | `--stage --source --dino-path` |
 | `direct3d-v3` | wushuang98/Direct3D-V3(-1.1) | safetensors (FP32) | 3 cascade stages; DINOv3 encoder referenced | `--variant --source` |
+| `vecshape` | wushuang98/VecShape | safetensors (FP32) | DiT + VAE decoder; DINOv2 encoder referenced | `--source` |
 | `ernie-image` | baidu/ERNIE-Image(-Turbo) | safetensors | 3 | `--variant --checkpoint` |
 | `ernie-image-pe` | baidu/ERNIE-Image-Turbo `/pe` | safetensors | 1 | `--checkpoint` |
 | `vjepa-2.1-vitl` | Meta CDN `.pt` (not on the Hub) | `.pt`, pickled wrapper | 2 | `--source` |
