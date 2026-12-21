@@ -5,8 +5,40 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    # `ready_for_review` starts the macOS jobs when a draft is marked ready.
+    types: [opened, synchronize, reopened, ready_for_review]
+  # Full matrix once a week (skipped when main did not change) and on demand.
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Decides whether the macOS jobs run and on which matrix; see
+  # .github/scripts/ci-plan.sh (macOS runners are scarce, the full gate runs
+  # locally before pushing).
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      run_tests: ${{ steps.plan.outputs.run_tests }}
+      pythons: ${{ steps.plan.outputs.pythons }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          PR_MATRIX: '["3.13"]'
+          FULL_MATRIX: '["3.11", "3.12", "3.13"]'
+        run: bash .github/scripts/ci-plan.sh
+
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -30,10 +62,12 @@ jobs:
       - run: uv run ty check
 
   test:
+    needs: plan
+    if: needs.plan.outputs.run_tests == 'true'
     runs-on: macos-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ${{ fromJSON(needs.plan.outputs.pythons) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
@@ -42,8 +76,9 @@ jobs:
       - run: uv run --extra dev --python ${{ matrix.python-version }} pytest tests/ -v
 
   smoke-test:
+    needs: [plan, lint, type, test]
+    if: needs.plan.outputs.run_tests == 'true'
     runs-on: macos-latest
-    needs: [lint, type, test]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
@@ -76,3 +111,21 @@ jobs:
         with:
           fetch-depth: 0
       - uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed  # v6.2.1
+
+  # The one check branch protection requires for the macOS jobs: their matrix shrinks on
+  # pull requests and they are skipped when irrelevant, so per-version checks can't be
+  # required. Passes when every macOS job succeeded or was skipped by the plan.
+  tests-passed:
+    name: tests passed
+    needs: [plan, test, smoke-test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the plan and the macOS jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) exit 1 ;; esac
+          done
