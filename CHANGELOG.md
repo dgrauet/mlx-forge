@@ -206,14 +206,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
-* **ltx-2.3:** only bundle distilled LoRAs when a dev variant is present ([#26](https://github.com/dgrauet/mlx-forge/issues/26)) ([71a177c](https://github.com/dgrauet/mlx-forge/commit/71a177c8337c98dfec934e5ce4909fb2dfd1348a))
+* **ltx-2.3:** only bundle distilled LoRAs when a dev variant is present ([#26](https://github.com/dgrauet/mlx-forge/issues/26)) ([71a177c](https://github.com/dgrauet/mlx-forge/commit/71a177c8337c98dfec934e5ce4909fb2dfd1348a)). Contributed by [@plz12345](https://github.com/plz12345).
 
 ## [0.3.1](https://github.com/dgrauet/mlx-forge/compare/v0.3.0...v0.3.1) (2026-06-19)
 
 
 ### Features
 
-* **recipes:** add ideogram-4 FP8 → MLX conversion recipe ([#19](https://github.com/dgrauet/mlx-forge/issues/19)) ([ad95a11](https://github.com/dgrauet/mlx-forge/commit/ad95a1113e30d3fbdb2eb78212e1ca10ba6906a1))
+* **recipes:** add ideogram-4 FP8 → MLX conversion recipe ([#19](https://github.com/dgrauet/mlx-forge/issues/19)) ([ad95a11](https://github.com/dgrauet/mlx-forge/commit/ad95a1113e30d3fbdb2eb78212e1ca10ba6906a1)). Contributed by [@plz12345](https://github.com/plz12345).
 
 ## [0.3.0](https://github.com/dgrauet/mlx-forge/compare/v0.2.1...v0.3.0) (2026-05-27)
 
