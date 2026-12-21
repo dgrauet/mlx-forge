@@ -255,5 +255,5 @@ recipe needs its consumer checked before it changes.
 Implement the six functions the CLI dispatches to (`convert` / `validate` /
 `split` plus their `add_*_args`), register it in `recipes/__init__.py`, and use
 the shared layer for everything outside the six intrinsic axes. See the
-"Adding a New Recipe" section of `CLAUDE.md` for the contract, which
+"Adding a New Recipe" section of `AGENTS.md` for the contract, which
 `tests/test_recipe_contract.py` enforces across every registered recipe.

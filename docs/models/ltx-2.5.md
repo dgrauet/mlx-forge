@@ -93,4 +93,4 @@ pack — `upload` walks the pack recursively and must not push upstream weights.
 - `EXPECTED_TENSOR_COUNTS` holds bf16 counts; validate derives quantized expectations
   from the actual `.scales` present.
 - The delta workflow (convert → validate → upload `--add-only` → `--card-only`) is
-  documented in the repo-level CLAUDE.md.
+  documented in the repo-level AGENTS.md.

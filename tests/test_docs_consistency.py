@@ -25,7 +25,7 @@ _RELATIVE_LINK = re.compile(r"\]\((?!https?:|#)([^)#]+)")
 
 
 def _markdown_files() -> list[Path]:
-    return [README, REPO_ROOT / "CLAUDE.md", *sorted((REPO_ROOT / "docs").rglob("*.md"))]
+    return [README, REPO_ROOT / "AGENTS.md", *sorted((REPO_ROOT / "docs").rglob("*.md"))]
 
 
 class TestReadmeModelTable:
@@ -87,10 +87,10 @@ class TestPythonVersionsAgree:
 
 
 class TestArchitectureTrees:
-    """README and CLAUDE.md each draw the source tree; both drifted (metadata.py
+    """README and AGENTS.md each draw the source tree; both drifted (metadata.py
     and templates/ missing). Every top-level module must appear in both."""
 
-    @pytest.mark.parametrize("doc", ["README.md", "CLAUDE.md"])
+    @pytest.mark.parametrize("doc", ["README.md", "AGENTS.md"])
     def test_every_module_is_drawn(self, doc):
         text = (REPO_ROOT / doc).read_text()
         modules = sorted(
