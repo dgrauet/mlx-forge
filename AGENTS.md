@@ -109,6 +109,34 @@ must not (the shared layer), and lists the metadata still passed by CLI flag.
 - Type hints on all functions
 - Google-style docstrings
 - ruff for formatting/linting (line-length 100)
+- **Recipe file names**: underscores only, the full model name, one underscore per
+  version segment, plus the variant when it distinguishes recipes: `matrix_game_3_0.py`,
+  `cogvideox_fun_v1_5_5b_inp.py` (not `cogvideo_*`, not `v15`).
+
+## Published packs are a contract
+
+Ports load the packs on the Hub and often pin a revision, so a pack's key names, dtypes
+and safetensors headers must not drift with the code.
+
+- `tests/parity/` proves that each recipe still reproduces the published headers, against
+  golden fixtures in `tests/fixtures/{published,upstream}/`. A diff under
+  `tests/fixtures/published/` means a published pack changed: that only comes from a
+  deliberate republish, never from a refactor.
+- After republishing a pack file: re-harvest its record with
+  `scripts/harvest_keys.py --repo dgrauet/<repo> --file <fname>`, then check the data
+  section with `scripts/compare_pack.py <local_dir> <repo>` (SHA, header-independent).
+- Layout contracts already published are pinned by tests: e.g. the LTX vocoder's main
+  generator flattens to the component root (`tests/test_ltx25_sanitizer_parity.py`);
+  headers carry `model_version` and `config` copied verbatim from the source, never invented.
+- Re-uploading weights breaks consumers that pin the pack revision (and packs that
+  reference another one through a `shared` block, see `docs/models/matrix-game-4.0.md`):
+  coordinate the pin bump. Card-only commits (`upload --card-only`) are safe.
+- Packs carry the upstream licence files: see the licence section of
+  [docs/recipe-anatomy.md](docs/recipe-anatomy.md) (`license_file` is reserved for
+  bespoke/community licences; Apache-2.0/MIT texts ship as copied pipeline files).
+- Large Hub uploads can hang after the transfer (socket in `CLOSE_WAIT`, ~0 % CPU, no
+  commit). Kill and re-run the same upload: xet deduplicates the chunks already sent.
+  Prefer per-file commits (`upload --add-only`) for multi-file packs.
 
 ## Dev workflow
 
