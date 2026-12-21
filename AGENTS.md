@@ -207,3 +207,13 @@ Currently the only recipes that support `--skip-shared` are `ltx-2.3` and
 `ltx-2.5`. Other
 recipes can opt in by mirroring the LTX-2.3 implementation pattern (see
 `src/mlx_forge/recipes/ltx_23.py`, search for `skip_shared`).
+
+## CI and the macOS runner budget
+
+GitHub's macOS runners are scarce (jobs can queue for hours), so the macOS jobs in
+`.github/workflows/ci.yml` are a final check, not the development loop: run the full
+local gate before pushing and push a pull request once it is ready, not every commit.
+They run on pull requests that change code (newest Python only), and with the full matrix
+on release PRs, weekly and on demand (`gh workflow run CI`); they are skipped on draft
+PRs, docs-only changes and pushes to `main`. Branch protection requires the `tests passed`
+gate, not the per-version checks. Policy: `.github/scripts/ci-plan.sh`.
