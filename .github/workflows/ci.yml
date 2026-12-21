@@ -74,35 +74,24 @@ jobs:
         with:
           enable-cache: true
       - run: uv run --extra dev --python ${{ matrix.python-version }} pytest tests/ -v
-
-  smoke-test:
-    needs: [plan, lint, type, test]
-    if: needs.plan.outputs.run_tests == 'true'
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
-        with:
-          enable-cache: true
-      - name: Install package
-        run: uv sync --extra dev
-
+      # CLI smoke checks, in the same job so a PR needs a single macOS runner.
       - name: Verify CLI entry point
+        env:
+          PY: ${{ matrix.python-version }}
         run: |
-          uv run mlx-forge --help
-          uv run mlx-forge --version
-
+          uv run --extra dev --python "$PY" mlx-forge --help
+          uv run --extra dev --python "$PY" mlx-forge --version
       - name: Verify subcommand help
+        env:
+          PY: ${{ matrix.python-version }}
         run: |
-          uv run mlx-forge convert --help
-          uv run mlx-forge validate --help
-          uv run mlx-forge split --help
-          uv run mlx-forge quantize --help
-          uv run mlx-forge upload --help
-
+          for cmd in convert validate split quantize upload; do
+            uv run --extra dev --python "$PY" mlx-forge "$cmd" --help
+          done
       - name: Verify recipe dry-run (no network, no GPU)
-        run: |
-          uv run mlx-forge convert ltx-2.3 --dry-run
+        env:
+          PY: ${{ matrix.python-version }}
+        run: uv run --extra dev --python "$PY" mlx-forge convert ltx-2.3 --dry-run
 
   commitlint:
     runs-on: ubuntu-latest
@@ -117,7 +106,7 @@ jobs:
   # required. Passes when every macOS job succeeded or was skipped by the plan.
   tests-passed:
     name: tests passed
-    needs: [plan, test, smoke-test]
+    needs: [plan, test]
     if: always()
     runs-on: ubuntu-latest
     steps:
