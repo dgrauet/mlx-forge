@@ -122,7 +122,7 @@ class TestSplitModel:
         assert result["encoder.safetensors"] == 3
 
     def test_every_component_is_materialized_before_save(self, tmp_path, monkeypatch):
-        """CLAUDE.md: always materialize before mx.save_safetensors. Lazy
+        """AGENTS.md: always materialize before mx.save_safetensors. Lazy
         tensors save as zeros; split must not be the one path that skips it."""
         import mlx_forge.split as split_mod
 
