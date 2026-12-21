@@ -147,7 +147,7 @@ uv run ruff format    # format
 uv run ty check       # type check (strict)
 ```
 
-`main` is branch-protected: changes go through PRs. CI runs lint, type, test (3.11/3.12/3.13), commitlint, and a smoke-test job.
+`main` is branch-protected: changes go through PRs. CI runs lint, type, commitlint, and a macOS test job (pytest, then CLI smoke checks) gated by the `tests passed` check (see "CI and the macOS runner budget").
 
 ### torch is an optional dependency
 
