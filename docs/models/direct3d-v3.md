@@ -30,7 +30,7 @@ mlx-forge validate direct3d-v3 models/direct3d-v3-mlx
 | Flag | Default | Description |
 |------|---------|-------------|
 | `--variant` | `1.0` | Upstream release: `1.0` (`wushuang98/Direct3D-V3`) or `1.1` (`wushuang98/Direct3D-V3-1.1`) |
-| `--source` | download | Local copy of the upstream repo; pass the matching `--variant` |
+| `--source` | download | Local copy of the upstream repo; refused if it does not match `--variant` |
 | `--output` | `models/direct3d-v3[-1.1]-mlx[-q<bits>]` | Output directory |
 | `--quantize` | off | Quantize the transformer blocks of the three denoisers |
 | `--bits` | `8` | Quantization bits |
@@ -51,7 +51,7 @@ Upstream publishes each release in its own repository, and the recipe follows: o
 | Inference dtype | float16 (upstream default) | bfloat16 (`inference_dtype` in `model_index.json`) |
 | Output directory | `models/direct3d-v3-mlx` | `models/direct3d-v3-1.1-mlx` |
 
-Upstream's inference code defaults to 1.1 since 2026-12-11. Nothing in the recipe is hard-coded to either: block counts, widths and the output dtype are read from the release's own config files.
+Upstream's inference code defaults to 1.1 since 2026-12-11. The conversion is not hard-coded to either: block counts, widths and the output dtype are read from the release's own config files. The block count and dtype above are only used to check the label: `convert` refuses a `--source` that is not the release `--variant` names, and `validate` fails a pack whose contents contradict its `version`.
 
 ## Architecture
 

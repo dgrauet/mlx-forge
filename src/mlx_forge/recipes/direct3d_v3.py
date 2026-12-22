@@ -107,6 +107,14 @@ LICENSE_FILE = "LICENSE"
 DEFAULT_INFERENCE_DTYPE = "float16"
 INFERENCE_DTYPES: dict[str, mx.Dtype] = {"float16": mx.float16, "bfloat16": mx.bfloat16}
 
+# What tells the releases apart in their own config files: (transformer blocks
+# per stage, inference dtype). Only used to check a label against the files it
+# describes; the conversion itself reads both values from the source.
+_RELEASE_SIGNATURES: dict[str, tuple[int, str]] = {
+    "1.0": (17, "float16"),
+    "1.1": (22, "bfloat16"),
+}
+
 # 1-based DINOv3 block indices whose normed outputs upstream concatenates into
 # the conditioning tokens (DINO_FEATURE_LAYERS in direct3d/models/image_encoder.py).
 # Four layers of width 1280 give the denoisers' context_dim of 5120. This lives
@@ -216,6 +224,45 @@ def inference_dtype_name(model_index: dict) -> str:
             f"(expected one of {sorted(INFERENCE_DTYPES)})"
         )
     return name
+
+
+def release_mismatches(variant: str, config: dict) -> list[str]:
+    """Ways a built config.json contradicts the release it is labelled as.
+
+    Args:
+        variant: Upstream release, a key of VARIANTS.
+        config: Output of build_config (or a pack's config.json).
+
+    Returns:
+        One readable line per contradiction; empty when the label holds.
+    """
+    depth, dtype_name = _RELEASE_SIGNATURES[variant]
+    problems = []
+    for stage in config.get("stages", {}).values():
+        got = stage.get("denoiser", {}).get("depth")
+        if got != depth:
+            problems.append(f"{stage.get('component')} has {got} blocks, expected {depth}")
+    if config.get("inference_dtype") != dtype_name:
+        problems.append(
+            f"inference_dtype is {config.get('inference_dtype')}, expected {dtype_name}"
+        )
+    return problems
+
+
+def _check_source_release(variant: str, config: dict, source_dir: Path) -> None:
+    """Refuse a local source that is not the release --variant names."""
+    problems = release_mismatches(variant, config)
+    if not problems:
+        return
+    matches = [v for v in VARIANTS if not release_mismatches(v, config)]
+    hint = (
+        f"It matches release {matches[0]}: pass --variant {matches[0]}."
+        if matches
+        else "It matches no known release."
+    )
+    raise SystemExit(
+        f"ERROR: {source_dir} is not Direct3D-V3 {variant} ({'; '.join(problems)}). {hint}"
+    )
 
 
 def build_config(
@@ -333,6 +380,9 @@ def convert(args) -> None:
         for resolution in RESOLUTIONS
     }
     config = build_config(model_index, stage_configs, variant=variant, source=repo_id)
+    if args.source:
+        # A download comes from the variant's own repo; a local copy may not.
+        _check_source_release(variant, config, source_dir)
     dtype = INFERENCE_DTYPES[config["inference_dtype"]]
     print(f"Output dtype: {config['inference_dtype']} (upstream inference dtype)")
 
@@ -560,6 +610,13 @@ def validate(args) -> None:
         dtype_name in INFERENCE_DTYPES,
         f"inference_dtype is one upstream accepts (got: {dtype_name})",
     )
+    version = config.get("version")
+    result.check(version in VARIANTS, f"version is a known release (got: {version})")
+    if version in VARIANTS:
+        problems = release_mismatches(version, config)
+        result.check(
+            not problems, f"Contents are release {version}" + "".join(f"; {p}" for p in problems)
+        )
     result.check(bool(config.get("image_encoder")), "Image encoder reference recorded")
     for resolution in RESOLUTIONS:
         stage = stages.get(str(resolution), {})
@@ -599,7 +656,8 @@ def add_convert_args(parser) -> None:
         parser,
         help=(
             "Local copy of the upstream repo (model_index.json, LICENSE, "
-            "shape_transformers_*/). Pass the matching --variant. Default: download"
+            "shape_transformers_*/). Refused if it does not match --variant. "
+            "Default: download"
         ),
     )
     add_common_convert_args(
