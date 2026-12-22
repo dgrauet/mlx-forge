@@ -45,10 +45,12 @@ uv pip install -e .
 
 Requires macOS with Apple Silicon and Python 3.11+.
 
-For recipes that load PyTorch `.pth`/`.pt` checkpoints (e.g. Matrix-Game, V-JEPA):
+For recipes that load PyTorch `.pth`/`.pt` checkpoints (e.g. Matrix-Game, V-JEPA),
+install the `torch` extra from the same clone (the `mlx-forge` package on PyPI is an
+unrelated project):
 
 ```bash
-pip install 'mlx-forge[torch]'
+pip install -e '.[torch]'
 ```
 
 ## Usage

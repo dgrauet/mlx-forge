@@ -13,8 +13,8 @@ slice of the two released lines:
 
 Weights are MIT-licensed and distributed as Meta torch-hub `.pt` files (NOT on the
 HuggingFace Hub), so both recipes require an explicit local `--source` and the
-`[torch]` extra (`pip install 'mlx-forge[torch]'`). Converted MLX weights are
-published at
+`[torch]` extra (`pip install -e '.[torch]'` from a clone of this repository).
+Converted MLX weights are published at
 [`dgrauet/vjepa-2.1-vitl-mlx`](https://huggingface.co/dgrauet/vjepa-2.1-vitl-mlx)
 and
 [`dgrauet/vjepa-2.0-vitl-mlx`](https://huggingface.co/dgrauet/vjepa-2.0-vitl-mlx).
@@ -35,7 +35,8 @@ Source checkpoint URLs (download manually):
 ## Quick Start
 
 ```bash
-pip install 'mlx-forge[torch]'   # torch is needed to read the .pt checkpoints
+# From a clone of this repository; torch is needed to read the .pt checkpoints
+pip install -e '.[torch]'
 
 # --- V-JEPA 2.1 ViT-L (encoder + predictor) ---
 mlx-forge convert vjepa-2.1-vitl --source ~/weights/vjepa2_1_vitl_dist_vitG_384.pt

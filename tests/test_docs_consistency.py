@@ -23,6 +23,9 @@ _TABLE_ROW = re.compile(r"^\| \[.*?\| `([^`]+)` \| (\w+) \|$", re.M)
 #: Relative markdown links, excluding external URLs and pure anchors.
 _RELATIVE_LINK = re.compile(r"\]\((?!https?:|#)([^)#]+)")
 
+#: `pip install mlx-forge...` by name, whatever the options, quotes or extras.
+_PYPI_INSTALL = re.compile(r"pip install (?:-\S+ )*['\"]?mlx-forge\b")
+
 
 def _markdown_files() -> list[Path]:
     return [README, REPO_ROOT / "AGENTS.md", *sorted((REPO_ROOT / "docs").rglob("*.md"))]
@@ -54,6 +57,12 @@ class TestReadmeModelTable:
 def test_relative_links_resolve(path: Path):
     broken = [t for t in _RELATIVE_LINK.findall(path.read_text()) if not (path.parent / t).exists()]
     assert broken == []
+
+
+@pytest.mark.parametrize("path", _markdown_files(), ids=lambda p: p.name)
+def test_install_commands_use_the_source_tree(path: Path):
+    """`mlx-forge` on PyPI is somebody else's project: never install ours by name."""
+    assert _PYPI_INSTALL.findall(path.read_text()) == []
 
 
 def test_recipe_module_paths_are_importable():

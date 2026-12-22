@@ -259,8 +259,15 @@ class TestMetadata:
 # ---------------------------------------------------------------------------
 
 
-def _write_source(root: Path, *, inference_dtype: str | None = None) -> Path:
-    """A local copy of the upstream layout holding tiny FP32 denoisers."""
+def _write_source(root: Path, *, release: str = "1.0", inference_dtype: str | None = None) -> Path:
+    """A local copy of the upstream layout holding tiny FP32 denoisers.
+
+    Only the widths are shrunk: the depth is the release's own, because it is
+    part of what tells a 1.0 copy from a 1.1 one.
+    """
+    denoiser = {**TINY_DENOISER, "depth": UPSTREAM_DENOISER[release]["depth"]}
+    if inference_dtype is None and release == "1.1":
+        inference_dtype = "bfloat16"
     index: dict = {"_class_name": "Direct3DV3Pipeline", "image_encoder": "facebook/some-dino"}
     for resolution in d3.RESOLUTIONS:
         component = d3.stage_component(resolution)
@@ -271,13 +278,12 @@ def _write_source(root: Path, *, inference_dtype: str | None = None) -> Path:
             "resolution": resolution,
             "mc_threshold": 0.0,
             "image_size": resolution,
-            "denoiser": TINY_DENOISER,
+            "denoiser": denoiser,
             "sampling": {"steps": 15, "guidance_scale": 4.0},
         }
         (folder / "config.json").write_text(json.dumps(stage))
         weights = {
-            name: mx.random.normal(shape)
-            for name, shape in sparse_dit_shapes(TINY_DENOISER).items()
+            name: mx.random.normal(shape) for name, shape in sparse_dit_shapes(denoiser).items()
         }
         mx.save_safetensors(str(folder / "model.safetensors"), weights)
     if inference_dtype:
@@ -321,7 +327,7 @@ class TestEndToEnd:
         assert {v.dtype for v in weights.values()} == {mx.float16}
 
         original = load_safetensors(source / "shape_transformers_1024" / "model.safetensors")
-        name = "blocks.3.skip_linear.weight"
+        name = "blocks.12.skip_linear.weight"
         converted = weights[f"shape_transformers_1024.{name}"]
         assert mx.array_equal(converted, original[name].astype(mx.float16))
 
@@ -337,7 +343,7 @@ class TestEndToEnd:
         assert json.loads((out / "model_index.json").read_text())["image_encoder"]
 
     def test_declared_bfloat16_is_honoured(self, tmp_path):
-        source = _write_source(tmp_path / "src", inference_dtype="bfloat16")
+        source = _write_source(tmp_path / "src", release="1.1")
         out = tmp_path / "direct3d-v3-1.1-mlx"
         _convert(source, out, "--variant", "1.1")
 
@@ -347,6 +353,47 @@ class TestEndToEnd:
         manifest = json.loads((out / "split_model.json").read_text())
         assert manifest["variant"] == "1.1"
         assert manifest["source"] == "wushuang98/Direct3D-V3-1.1"
+
+    @pytest.mark.parametrize(
+        ("release", "flags", "hint"),
+        [
+            ("1.1", [], "--variant 1.1"),
+            ("1.0", ["--variant", "1.1"], "--variant 1.0"),
+        ],
+    )
+    def test_source_of_the_other_release_is_refused(self, tmp_path, release, flags, hint):
+        """The label comes from --variant, so a mismatched copy would be mislabelled."""
+        source = _write_source(tmp_path / "src", release=release)
+        out = tmp_path / "out"
+        with pytest.raises(SystemExit, match=hint):
+            _convert(source, out, *flags)
+        assert not list(out.glob("*"))
+
+    def test_source_with_the_other_release_dtype_is_refused(self, tmp_path):
+        """Right depth, wrong dtype: not what the release declares it runs in."""
+        source = _write_source(tmp_path / "src", inference_dtype="bfloat16")
+        with pytest.raises(SystemExit, match="inference_dtype"):
+            _convert(source, tmp_path / "out")
+
+    def test_source_with_one_stage_of_the_other_release_is_refused(self, tmp_path):
+        source = _write_source(tmp_path / "src")
+        path = source / "shape_transformers_1536" / "config.json"
+        stage = json.loads(path.read_text())
+        stage["denoiser"]["depth"] = UPSTREAM_DENOISER["1.1"]["depth"]
+        path.write_text(json.dumps(stage))
+        with pytest.raises(SystemExit, match="shape_transformers_1536"):
+            _convert(source, tmp_path / "out")
+
+    def test_validate_catches_a_mislabelled_pack(self, tmp_path):
+        """Packs converted before the source check existed may carry the wrong label."""
+        source = _write_source(tmp_path / "src", release="1.1")
+        out = tmp_path / "direct3d-v3-mlx"
+        _convert(source, out, "--variant", "1.1")
+        path = out / "config.json"
+        config = json.loads(path.read_text())
+        config.update(version="1.0", source="wushuang98/Direct3D-V3")
+        path.write_text(json.dumps(config))
+        assert _validate(out) == 1
 
     def test_quantized_pack_validates(self, tmp_path):
         source = _write_source(tmp_path / "src")
