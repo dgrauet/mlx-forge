@@ -38,7 +38,7 @@ Documentation = "https://github.com/dgrauet/mlx-forge/tree/main/docs"
 
 [project.optional-dependencies]
 torch = [
-    "torch>=2.0.0",
+    "torch>=2.13.0",
 ]
 dev = [
     "pytest>=8.0",
