@@ -217,3 +217,10 @@ They run on pull requests that change code (newest Python only), and with the fu
 on release PRs, weekly and on demand (`gh workflow run CI`); they are skipped on draft
 PRs, docs-only changes and pushes to `main`. Branch protection requires the `tests passed`
 gate, not the per-version checks. Policy: `.github/scripts/ci-plan.sh`.
+
+The repository owner can replace the macOS job of a pull request by a local run: when the
+head commit carries a successful `local/macos (<python>)` status from the owner's account
+for every Python version of the matrix, the plan job skips it. The status comes from
+[mac-gate](https://github.com/dgrauet/mac-gate), run before pushing, and is tied to the
+commit: each new push needs a new run. Contributors have nothing to do: without the status,
+the macOS job runs as usual. The weekly run always uses GitHub's runners.
