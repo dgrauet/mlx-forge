@@ -21,6 +21,9 @@ jobs:
   # locally before pushing).
   plan:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: read  # the owner's local macOS runs
     outputs:
       run_tests: ${{ steps.plan.outputs.run_tests }}
       pythons: ${{ steps.plan.outputs.pythons }}
@@ -35,6 +38,9 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           HEAD_REF: ${{ github.head_ref }}
           DRAFT: ${{ github.event.pull_request.draft }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ github.token }}
           PR_MATRIX: '["3.13"]'
           FULL_MATRIX: '["3.11", "3.12", "3.13"]'
         run: bash .github/scripts/ci-plan.sh
