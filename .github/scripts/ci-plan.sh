@@ -24,7 +24,8 @@ set -euo pipefail
 
 FULL=${FULL_MATRIX:-'["default"]'}
 PR=${PR_MATRIX:-$FULL}
-# Paths that never change what the macOS jobs check.
+# Paths that never change what the macOS jobs check. The tests that read the docs also run
+# in the lint job, on Linux.
 DOCS_ONLY_RE='(\.md$|^docs/|^LICENSE|^\.github/(ISSUE_TEMPLATE|PULL_REQUEST_TEMPLATE)|^\.github/dependabot\.yml$)'
 
 # Succeeds when the owner's latest status is a success for every entry of matrix $1.
