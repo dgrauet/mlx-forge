@@ -39,7 +39,7 @@ mlx-forge validate ltx-2.5 models/ltx-2.5-mlx
 | `--variant` | *(both)* | Transformer variant to convert (`dev`, `distilled`); repeat for several |
 | `--output` | `models/ltx-2.5-mlx[-q<bits>]` | Output directory |
 | `--quantize` | off | Quantize transformer-block and text-encoder Linear weights |
-| `--bits` | `8` | Quantization bits (`4` or `8`) |
+| `--bits` | `8` | Quantization bits (`4`, `5`, `6` or `8`) |
 | `--group-size` | `64` | Quantization group size |
 | `--skip-shared` | off | Delta mode: only the transformers (marks `"delta": true`) |
 | `--lora` | *(all)* | LoRA file(s) to sync, copied as-is |

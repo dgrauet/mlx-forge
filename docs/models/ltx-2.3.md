@@ -41,7 +41,7 @@ mlx-forge split ltx-2.3 /path/to/unified-model-dir
 | `--variant` | `distilled dev` | Variant(s) to convert (`distilled`, `distilled-1.1`, `dev`; several allowed) |
 | `--output` | `models/ltx-2.3-mlx[-q<bits>]` | Output directory |
 | `--quantize` | off | Quantize transformer after conversion |
-| `--bits` | `8` | Quantization bits (`4` or `8`) |
+| `--bits` | `8` | Quantization bits (`4`, `5`, `6` or `8`) |
 | `--group-size` | `64` | Quantization group size |
 | `--dry-run` | off | Preview conversion plan without downloading or writing |
 | `--skip-shared` | off | Delta mode: only the requested transformer variant(s) and LoRAs |

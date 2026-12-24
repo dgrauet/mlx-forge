@@ -670,7 +670,7 @@ def add_convert_args(parser) -> None:
     add_common_convert_args(
         parser,
         output_default="./models/ideogram-4-mlx[-q<bits>]",
-        quantize_help="Quantize linear weights to int4/int8 after FP8 dequantization",
+        quantize_help="Quantize linear weights after FP8 dequantization",
         dry_run_help="Preview conversion plan without downloading or writing anything",
     )
 

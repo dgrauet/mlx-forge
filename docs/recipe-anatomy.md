@@ -6,8 +6,9 @@ that line.
 
 **The rule:** a recipe should only differ from its neighbours along the six
 axes in [Intrinsic variation](#intrinsic-variation-imposed-by-upstream). Every
-other difference is either already factored into the shared layer, or is a
-known gap listed in [Not yet declarative](#not-yet-declarative).
+other difference belongs in the [shared layer](#shared-layer-already-factored).
+The one deliberate exception is the `split_model.json` schema, explained under
+[Declarative metadata](#declarative-metadata).
 
 ---
 
@@ -19,7 +20,7 @@ are model facts, not style. Unifying them would create false equivalences.
 | Axis | Why it cannot be shared |
 |---|---|
 | **Key classification / sanitization** | Every checkpoint names its weights differently. `sanitize_*` encodes one upstream's naming, verified key by key. |
-| **Quantization scope** (`should_quantize`) | Which layers survive int4/int8 depends on the architecture — an embedding table is fine to quantize in one model and destroys quality in another. |
+| **Quantization scope** (`should_quantize`) | Which layers survive quantization depends on the architecture — an embedding table is fine to quantize in one model and destroys quality in another. |
 | **Conv transposition** | PyTorch is channels-second, MLX channels-last, but *which* tensors are convs (and of what rank) is model-specific. `attn.proj.weight` is a Linear despite matching a patch-embed's name. |
 | **Output dtype policy** | Some checkpoints are shipped in a precision the model must not keep (Hunyuan3D's fp32 sections are served as fp16; Matrix-Game's fp32 distilled DiT as bf16). Expressed as `dtype=` on `process_component` — never as a loop. |
 | **Source format** | safetensors, `.pt`/`.pth` (4 recipes), fp8 with per-row scales (ideogram-4), sharded or single, sometimes nested inside a pickled container. |
