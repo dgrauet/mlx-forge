@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.15](https://github.com/dgrauet/mlx-forge/compare/v0.4.14...v0.4.15) (2026-12-25)
+
+
+### Features
+
+* add the Direct3D-V3 recipe ([#115](https://github.com/dgrauet/mlx-forge/issues/115)) ([5ad3258](https://github.com/dgrauet/mlx-forge/commit/5ad3258c10bde17383d7523127650cd4192abe0e))
+* add the VecShape recipe ([#116](https://github.com/dgrauet/mlx-forge/issues/116)) ([cc519c7](https://github.com/dgrauet/mlx-forge/commit/cc519c7625ee388a7c3c5a9d3e1c67ce7a735920))
+* **quant:** allow 5-bit and 6-bit quantization, thanks [@yuri-rod](https://github.com/yuri-rod) ([#110](https://github.com/dgrauet/mlx-forge/issues/110)) ([02e3507](https://github.com/dgrauet/mlx-forge/commit/02e3507a89d584cf4823c9afa56d61fbca345486))
+
+
+### Bug Fixes
+
+* **direct3d-v3:** refuse a source that does not match --variant ([#124](https://github.com/dgrauet/mlx-forge/issues/124)) ([af1f62d](https://github.com/dgrauet/mlx-forge/commit/af1f62dbc21b2562c46eb727352bd30fc165373c))
+* **hunyuan3d-2.1:** write the upstream attention_head_dim for paint_unet ([#113](https://github.com/dgrauet/mlx-forge/issues/113)) ([e1823d5](https://github.com/dgrauet/mlx-forge/commit/e1823d5d5900a3a291a2ee84c6d70780d525016d))
+
+
+### Documentation
+
+* **agents:** document the published-pack contract and recipe naming ([#119](https://github.com/dgrauet/mlx-forge/issues/119)) ([201b8e3](https://github.com/dgrauet/mlx-forge/commit/201b8e3b40c10ff3faa19cfcc146c400dceee350))
+* move agent instructions to AGENTS.md ([#118](https://github.com/dgrauet/mlx-forge/issues/118)) ([a13bae1](https://github.com/dgrauet/mlx-forge/commit/a13bae13a91722f6f1a32f0307a3828c89774af9))
+
 ## [0.4.14](https://github.com/dgrauet/mlx-forge/compare/v0.4.13...v0.4.14) (2026-10-28)
 
 
