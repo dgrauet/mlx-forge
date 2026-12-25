@@ -1,0 +1,765 @@
+{
+  "pe/model.safetensors": {
+    "dtypes": {
+      "BF16": 237
+    },
+    "dtypes_by_pattern": {
+      "lm_head.weight": {
+        "BF16": 1
+      },
+      "model.embed_tokens.weight": {
+        "BF16": 1
+      },
+      "model.layers.*.input_layernorm.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.mlp.down_proj.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.mlp.gate_proj.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.mlp.up_proj.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.post_attention_layernorm.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.self_attn.k_proj.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.self_attn.o_proj.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.self_attn.q_proj.weight": {
+        "BF16": 26
+      },
+      "model.layers.*.self_attn.v_proj.weight": {
+        "BF16": 26
+      },
+      "model.norm.weight": {
+        "BF16": 1
+      }
+    },
+    "keys": [
+      "lm_head.weight",
+      "model.embed_tokens.weight",
+      "model.layers.0.input_layernorm.weight",
+      "model.layers.0.mlp.down_proj.weight",
+      "model.layers.0.mlp.gate_proj.weight",
+      "model.layers.0.mlp.up_proj.weight",
+      "model.layers.0.post_attention_layernorm.weight",
+      "model.layers.0.self_attn.k_proj.weight",
+      "model.layers.0.self_attn.o_proj.weight",
+      "model.layers.0.self_attn.q_proj.weight",
+      "model.layers.0.self_attn.v_proj.weight",
+      "model.layers.1.input_layernorm.weight",
+      "model.layers.1.mlp.down_proj.weight",
+      "model.layers.1.mlp.gate_proj.weight",
+      "model.layers.1.mlp.up_proj.weight",
+      "model.layers.1.post_attention_layernorm.weight",
+      "model.layers.1.self_attn.k_proj.weight",
+      "model.layers.1.self_attn.o_proj.weight",
+      "model.layers.1.self_attn.q_proj.weight",
+      "model.layers.1.self_attn.v_proj.weight",
+      "model.norm.weight"
+    ],
+    "metadata_keys": [
+      "format"
+    ],
+    "tensor_count": 237
+  },
+  "text_encoder/model.safetensors": {
+    "dtypes": {
+      "BF16": 458
+    },
+    "dtypes_by_pattern": {
+      "language_model.model.embed_tokens.weight": {
+        "BF16": 1
+      },
+      "language_model.model.layers.*.input_layernorm.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.mlp.down_proj.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.mlp.gate_proj.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.mlp.up_proj.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.post_attention_layernorm.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.self_attn.k_proj.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.self_attn.o_proj.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.self_attn.q_proj.weight": {
+        "BF16": 26
+      },
+      "language_model.model.layers.*.self_attn.v_proj.weight": {
+        "BF16": 26
+      },
+      "language_model.model.norm.weight": {
+        "BF16": 1
+      },
+      "multi_modal_projector.linear_1.weight": {
+        "BF16": 1
+      },
+      "multi_modal_projector.linear_2.weight": {
+        "BF16": 1
+      },
+      "multi_modal_projector.norm.weight": {
+        "BF16": 1
+      },
+      "multi_modal_projector.patch_merger.merging_layer.weight": {
+        "BF16": 1
+      },
+      "vision_tower.ln_pre.weight": {
+        "BF16": 1
+      },
+      "vision_tower.patch_conv.weight": {
+        "BF16": 1
+      },
+      "vision_tower.transformer.layers.*.attention.k_proj.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.attention.o_proj.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.attention.q_proj.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.attention.v_proj.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.attention_norm.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.feed_forward.down_proj.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.feed_forward.gate_proj.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.feed_forward.up_proj.weight": {
+        "BF16": 24
+      },
+      "vision_tower.transformer.layers.*.ffn_norm.weight": {
+        "BF16": 24
+      }
+    },
+    "keys": [
+      "language_model.model.embed_tokens.weight",
+      "language_model.model.layers.0.input_layernorm.weight",
+      "language_model.model.layers.0.mlp.down_proj.weight",
+      "language_model.model.layers.0.mlp.gate_proj.weight",
+      "language_model.model.layers.0.mlp.up_proj.weight",
+      "language_model.model.layers.0.post_attention_layernorm.weight",
+      "language_model.model.layers.0.self_attn.k_proj.weight",
+      "language_model.model.layers.0.self_attn.o_proj.weight",
+      "language_model.model.layers.0.self_attn.q_proj.weight",
+      "language_model.model.layers.0.self_attn.v_proj.weight",
+      "language_model.model.layers.1.input_layernorm.weight",
+      "language_model.model.layers.1.mlp.down_proj.weight",
+      "language_model.model.layers.1.mlp.gate_proj.weight",
+      "language_model.model.layers.1.mlp.up_proj.weight",
+      "language_model.model.layers.1.post_attention_layernorm.weight",
+      "language_model.model.layers.1.self_attn.k_proj.weight",
+      "language_model.model.layers.1.self_attn.o_proj.weight",
+      "language_model.model.layers.1.self_attn.q_proj.weight",
+      "language_model.model.layers.1.self_attn.v_proj.weight",
+      "language_model.model.norm.weight",
+      "multi_modal_projector.linear_1.weight",
+      "multi_modal_projector.linear_2.weight",
+      "multi_modal_projector.norm.weight",
+      "multi_modal_projector.patch_merger.merging_layer.weight",
+      "vision_tower.ln_pre.weight",
+      "vision_tower.patch_conv.weight",
+      "vision_tower.transformer.layers.0.attention.k_proj.weight",
+      "vision_tower.transformer.layers.0.attention.o_proj.weight",
+      "vision_tower.transformer.layers.0.attention.q_proj.weight",
+      "vision_tower.transformer.layers.0.attention.v_proj.weight",
+      "vision_tower.transformer.layers.0.attention_norm.weight",
+      "vision_tower.transformer.layers.0.feed_forward.down_proj.weight",
+      "vision_tower.transformer.layers.0.feed_forward.gate_proj.weight",
+      "vision_tower.transformer.layers.0.feed_forward.up_proj.weight",
+      "vision_tower.transformer.layers.0.ffn_norm.weight",
+      "vision_tower.transformer.layers.1.attention.k_proj.weight",
+      "vision_tower.transformer.layers.1.attention.o_proj.weight",
+      "vision_tower.transformer.layers.1.attention.q_proj.weight",
+      "vision_tower.transformer.layers.1.attention.v_proj.weight",
+      "vision_tower.transformer.layers.1.attention_norm.weight",
+      "vision_tower.transformer.layers.1.feed_forward.down_proj.weight",
+      "vision_tower.transformer.layers.1.feed_forward.gate_proj.weight",
+      "vision_tower.transformer.layers.1.feed_forward.up_proj.weight",
+      "vision_tower.transformer.layers.1.ffn_norm.weight"
+    ],
+    "metadata_keys": [
+      "format"
+    ],
+    "tensor_count": 458
+  },
+  "transformer/diffusion_pytorch_model-00001-of-00002.safetensors": {
+    "dtypes": {
+      "BF16": 255
+    },
+    "dtypes_by_pattern": {
+      "adaLN_modulation.*.bias": {
+        "BF16": 1
+      },
+      "adaLN_modulation.*.weight": {
+        "BF16": 1
+      },
+      "layers.*.adaLN_mlp_ln.weight": {
+        "BF16": 22
+      },
+      "layers.*.adaLN_sa_ln.weight": {
+        "BF16": 23
+      },
+      "layers.*.mlp.gate_proj.weight": {
+        "BF16": 22
+      },
+      "layers.*.mlp.linear_fc2.weight": {
+        "BF16": 22
+      },
+      "layers.*.mlp.up_proj.weight": {
+        "BF16": 22
+      },
+      "layers.*.self_attention.norm_k.weight": {
+        "BF16": 22
+      },
+      "layers.*.self_attention.norm_q.weight": {
+        "BF16": 22
+      },
+      "layers.*.self_attention.to_k.weight": {
+        "BF16": 23
+      },
+      "layers.*.self_attention.to_out.*.weight": {
+        "BF16": 22
+      },
+      "layers.*.self_attention.to_q.weight": {
+        "BF16": 23
+      },
+      "layers.*.self_attention.to_v.weight": {
+        "BF16": 23
+      },
+      "text_proj.weight": {
+        "BF16": 1
+      },
+      "time_embedding.linear_1.bias": {
+        "BF16": 1
+      },
+      "time_embedding.linear_1.weight": {
+        "BF16": 1
+      },
+      "time_embedding.linear_2.bias": {
+        "BF16": 1
+      },
+      "time_embedding.linear_2.weight": {
+        "BF16": 1
+      },
+      "x_embedder.proj.bias": {
+        "BF16": 1
+      },
+      "x_embedder.proj.weight": {
+        "BF16": 1
+      }
+    },
+    "keys": [
+      "adaLN_modulation.1.bias",
+      "adaLN_modulation.1.weight",
+      "layers.0.adaLN_mlp_ln.weight",
+      "layers.0.adaLN_sa_ln.weight",
+      "layers.0.mlp.gate_proj.weight",
+      "layers.0.mlp.linear_fc2.weight",
+      "layers.0.mlp.up_proj.weight",
+      "layers.0.self_attention.norm_k.weight",
+      "layers.0.self_attention.norm_q.weight",
+      "layers.0.self_attention.to_k.weight",
+      "layers.0.self_attention.to_out.0.weight",
+      "layers.0.self_attention.to_q.weight",
+      "layers.0.self_attention.to_v.weight",
+      "layers.1.adaLN_mlp_ln.weight",
+      "layers.1.adaLN_sa_ln.weight",
+      "layers.1.mlp.gate_proj.weight",
+      "layers.1.mlp.linear_fc2.weight",
+      "layers.1.mlp.up_proj.weight",
+      "layers.1.self_attention.norm_k.weight",
+      "layers.1.self_attention.norm_q.weight",
+      "layers.1.self_attention.to_k.weight",
+      "layers.1.self_attention.to_out.0.weight",
+      "layers.1.self_attention.to_q.weight",
+      "layers.1.self_attention.to_v.weight",
+      "text_proj.weight",
+      "time_embedding.linear_1.bias",
+      "time_embedding.linear_1.weight",
+      "time_embedding.linear_2.bias",
+      "time_embedding.linear_2.weight",
+      "x_embedder.proj.bias",
+      "x_embedder.proj.weight"
+    ],
+    "metadata_keys": [],
+    "tensor_count": 255
+  },
+  "transformer/diffusion_pytorch_model-00002-of-00002.safetensors": {
+    "dtypes": {
+      "BF16": 154
+    },
+    "dtypes_by_pattern": {
+      "final_linear.bias": {
+        "BF16": 1
+      },
+      "final_linear.weight": {
+        "BF16": 1
+      },
+      "final_norm.linear.bias": {
+        "BF16": 1
+      },
+      "final_norm.linear.weight": {
+        "BF16": 1
+      },
+      "layers.*.adaLN_mlp_ln.weight": {
+        "BF16": 14
+      },
+      "layers.*.adaLN_sa_ln.weight": {
+        "BF16": 13
+      },
+      "layers.*.mlp.gate_proj.weight": {
+        "BF16": 14
+      },
+      "layers.*.mlp.linear_fc2.weight": {
+        "BF16": 14
+      },
+      "layers.*.mlp.up_proj.weight": {
+        "BF16": 14
+      },
+      "layers.*.self_attention.norm_k.weight": {
+        "BF16": 14
+      },
+      "layers.*.self_attention.norm_q.weight": {
+        "BF16": 14
+      },
+      "layers.*.self_attention.to_k.weight": {
+        "BF16": 13
+      },
+      "layers.*.self_attention.to_out.*.weight": {
+        "BF16": 14
+      },
+      "layers.*.self_attention.to_q.weight": {
+        "BF16": 13
+      },
+      "layers.*.self_attention.to_v.weight": {
+        "BF16": 13
+      }
+    },
+    "keys": [
+      "final_linear.bias",
+      "final_linear.weight",
+      "final_norm.linear.bias",
+      "final_norm.linear.weight"
+    ],
+    "metadata_keys": [],
+    "tensor_count": 154
+  },
+  "vae/diffusion_pytorch_model.safetensors": {
+    "dtypes": {
+      "BF16": 250,
+      "I64": 1
+    },
+    "dtypes_by_pattern": {
+      "bn.num_batches_tracked": {
+        "I64": 1
+      },
+      "bn.running_mean": {
+        "BF16": 1
+      },
+      "bn.running_var": {
+        "BF16": 1
+      },
+      "decoder.conv_in.bias": {
+        "BF16": 1
+      },
+      "decoder.conv_in.weight": {
+        "BF16": 1
+      },
+      "decoder.conv_norm_out.bias": {
+        "BF16": 1
+      },
+      "decoder.conv_norm_out.weight": {
+        "BF16": 1
+      },
+      "decoder.conv_out.bias": {
+        "BF16": 1
+      },
+      "decoder.conv_out.weight": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.group_norm.bias": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.group_norm.weight": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_k.bias": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_k.weight": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_out.*.bias": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_out.*.weight": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_q.bias": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_q.weight": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_v.bias": {
+        "BF16": 1
+      },
+      "decoder.mid_block.attentions.*.to_v.weight": {
+        "BF16": 1
+      },
+      "decoder.mid_block.resnets.*.conv1.bias": {
+        "BF16": 2
+      },
+      "decoder.mid_block.resnets.*.conv1.weight": {
+        "BF16": 2
+      },
+      "decoder.mid_block.resnets.*.conv2.bias": {
+        "BF16": 2
+      },
+      "decoder.mid_block.resnets.*.conv2.weight": {
+        "BF16": 2
+      },
+      "decoder.mid_block.resnets.*.norm1.bias": {
+        "BF16": 2
+      },
+      "decoder.mid_block.resnets.*.norm1.weight": {
+        "BF16": 2
+      },
+      "decoder.mid_block.resnets.*.norm2.bias": {
+        "BF16": 2
+      },
+      "decoder.mid_block.resnets.*.norm2.weight": {
+        "BF16": 2
+      },
+      "decoder.up_blocks.*.resnets.*.conv1.bias": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.resnets.*.conv1.weight": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.resnets.*.conv2.bias": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.resnets.*.conv2.weight": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.resnets.*.conv_shortcut.bias": {
+        "BF16": 2
+      },
+      "decoder.up_blocks.*.resnets.*.conv_shortcut.weight": {
+        "BF16": 2
+      },
+      "decoder.up_blocks.*.resnets.*.norm1.bias": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.resnets.*.norm1.weight": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.resnets.*.norm2.bias": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.resnets.*.norm2.weight": {
+        "BF16": 12
+      },
+      "decoder.up_blocks.*.upsamplers.*.conv.bias": {
+        "BF16": 3
+      },
+      "decoder.up_blocks.*.upsamplers.*.conv.weight": {
+        "BF16": 3
+      },
+      "encoder.conv_in.bias": {
+        "BF16": 1
+      },
+      "encoder.conv_in.weight": {
+        "BF16": 1
+      },
+      "encoder.conv_norm_out.bias": {
+        "BF16": 1
+      },
+      "encoder.conv_norm_out.weight": {
+        "BF16": 1
+      },
+      "encoder.conv_out.bias": {
+        "BF16": 1
+      },
+      "encoder.conv_out.weight": {
+        "BF16": 1
+      },
+      "encoder.down_blocks.*.downsamplers.*.conv.bias": {
+        "BF16": 3
+      },
+      "encoder.down_blocks.*.downsamplers.*.conv.weight": {
+        "BF16": 3
+      },
+      "encoder.down_blocks.*.resnets.*.conv1.bias": {
+        "BF16": 8
+      },
+      "encoder.down_blocks.*.resnets.*.conv1.weight": {
+        "BF16": 8
+      },
+      "encoder.down_blocks.*.resnets.*.conv2.bias": {
+        "BF16": 8
+      },
+      "encoder.down_blocks.*.resnets.*.conv2.weight": {
+        "BF16": 8
+      },
+      "encoder.down_blocks.*.resnets.*.conv_shortcut.bias": {
+        "BF16": 2
+      },
+      "encoder.down_blocks.*.resnets.*.conv_shortcut.weight": {
+        "BF16": 2
+      },
+      "encoder.down_blocks.*.resnets.*.norm1.bias": {
+        "BF16": 8
+      },
+      "encoder.down_blocks.*.resnets.*.norm1.weight": {
+        "BF16": 8
+      },
+      "encoder.down_blocks.*.resnets.*.norm2.bias": {
+        "BF16": 8
+      },
+      "encoder.down_blocks.*.resnets.*.norm2.weight": {
+        "BF16": 8
+      },
+      "encoder.mid_block.attentions.*.group_norm.bias": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.group_norm.weight": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_k.bias": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_k.weight": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_out.*.bias": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_out.*.weight": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_q.bias": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_q.weight": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_v.bias": {
+        "BF16": 1
+      },
+      "encoder.mid_block.attentions.*.to_v.weight": {
+        "BF16": 1
+      },
+      "encoder.mid_block.resnets.*.conv1.bias": {
+        "BF16": 2
+      },
+      "encoder.mid_block.resnets.*.conv1.weight": {
+        "BF16": 2
+      },
+      "encoder.mid_block.resnets.*.conv2.bias": {
+        "BF16": 2
+      },
+      "encoder.mid_block.resnets.*.conv2.weight": {
+        "BF16": 2
+      },
+      "encoder.mid_block.resnets.*.norm1.bias": {
+        "BF16": 2
+      },
+      "encoder.mid_block.resnets.*.norm1.weight": {
+        "BF16": 2
+      },
+      "encoder.mid_block.resnets.*.norm2.bias": {
+        "BF16": 2
+      },
+      "encoder.mid_block.resnets.*.norm2.weight": {
+        "BF16": 2
+      },
+      "post_quant_conv.bias": {
+        "BF16": 1
+      },
+      "post_quant_conv.weight": {
+        "BF16": 1
+      },
+      "quant_conv.bias": {
+        "BF16": 1
+      },
+      "quant_conv.weight": {
+        "BF16": 1
+      }
+    },
+    "keys": [
+      "bn.num_batches_tracked",
+      "bn.running_mean",
+      "bn.running_var",
+      "decoder.conv_in.bias",
+      "decoder.conv_in.weight",
+      "decoder.conv_norm_out.bias",
+      "decoder.conv_norm_out.weight",
+      "decoder.conv_out.bias",
+      "decoder.conv_out.weight",
+      "decoder.mid_block.attentions.0.group_norm.bias",
+      "decoder.mid_block.attentions.0.group_norm.weight",
+      "decoder.mid_block.attentions.0.to_k.bias",
+      "decoder.mid_block.attentions.0.to_k.weight",
+      "decoder.mid_block.attentions.0.to_out.0.bias",
+      "decoder.mid_block.attentions.0.to_out.0.weight",
+      "decoder.mid_block.attentions.0.to_q.bias",
+      "decoder.mid_block.attentions.0.to_q.weight",
+      "decoder.mid_block.attentions.0.to_v.bias",
+      "decoder.mid_block.attentions.0.to_v.weight",
+      "decoder.mid_block.resnets.0.conv1.bias",
+      "decoder.mid_block.resnets.0.conv1.weight",
+      "decoder.mid_block.resnets.0.conv2.bias",
+      "decoder.mid_block.resnets.0.conv2.weight",
+      "decoder.mid_block.resnets.0.norm1.bias",
+      "decoder.mid_block.resnets.0.norm1.weight",
+      "decoder.mid_block.resnets.0.norm2.bias",
+      "decoder.mid_block.resnets.0.norm2.weight",
+      "decoder.mid_block.resnets.1.conv1.bias",
+      "decoder.mid_block.resnets.1.conv1.weight",
+      "decoder.mid_block.resnets.1.conv2.bias",
+      "decoder.mid_block.resnets.1.conv2.weight",
+      "decoder.mid_block.resnets.1.norm1.bias",
+      "decoder.mid_block.resnets.1.norm1.weight",
+      "decoder.mid_block.resnets.1.norm2.bias",
+      "decoder.mid_block.resnets.1.norm2.weight",
+      "decoder.up_blocks.0.resnets.0.conv1.bias",
+      "decoder.up_blocks.0.resnets.0.conv1.weight",
+      "decoder.up_blocks.0.resnets.0.conv2.bias",
+      "decoder.up_blocks.0.resnets.0.conv2.weight",
+      "decoder.up_blocks.0.resnets.0.norm1.bias",
+      "decoder.up_blocks.0.resnets.0.norm1.weight",
+      "decoder.up_blocks.0.resnets.0.norm2.bias",
+      "decoder.up_blocks.0.resnets.0.norm2.weight",
+      "decoder.up_blocks.0.resnets.1.conv1.bias",
+      "decoder.up_blocks.0.resnets.1.conv1.weight",
+      "decoder.up_blocks.0.resnets.1.conv2.bias",
+      "decoder.up_blocks.0.resnets.1.conv2.weight",
+      "decoder.up_blocks.0.resnets.1.norm1.bias",
+      "decoder.up_blocks.0.resnets.1.norm1.weight",
+      "decoder.up_blocks.0.resnets.1.norm2.bias",
+      "decoder.up_blocks.0.resnets.1.norm2.weight",
+      "decoder.up_blocks.0.upsamplers.0.conv.bias",
+      "decoder.up_blocks.0.upsamplers.0.conv.weight",
+      "decoder.up_blocks.1.resnets.0.conv1.bias",
+      "decoder.up_blocks.1.resnets.0.conv1.weight",
+      "decoder.up_blocks.1.resnets.0.conv2.bias",
+      "decoder.up_blocks.1.resnets.0.conv2.weight",
+      "decoder.up_blocks.1.resnets.0.norm1.bias",
+      "decoder.up_blocks.1.resnets.0.norm1.weight",
+      "decoder.up_blocks.1.resnets.0.norm2.bias",
+      "decoder.up_blocks.1.resnets.0.norm2.weight",
+      "decoder.up_blocks.1.resnets.1.conv1.bias",
+      "decoder.up_blocks.1.resnets.1.conv1.weight",
+      "decoder.up_blocks.1.resnets.1.conv2.bias",
+      "decoder.up_blocks.1.resnets.1.conv2.weight",
+      "decoder.up_blocks.1.resnets.1.norm1.bias",
+      "decoder.up_blocks.1.resnets.1.norm1.weight",
+      "decoder.up_blocks.1.resnets.1.norm2.bias",
+      "decoder.up_blocks.1.resnets.1.norm2.weight",
+      "decoder.up_blocks.1.upsamplers.0.conv.bias",
+      "decoder.up_blocks.1.upsamplers.0.conv.weight",
+      "encoder.conv_in.bias",
+      "encoder.conv_in.weight",
+      "encoder.conv_norm_out.bias",
+      "encoder.conv_norm_out.weight",
+      "encoder.conv_out.bias",
+      "encoder.conv_out.weight",
+      "encoder.down_blocks.0.downsamplers.0.conv.bias",
+      "encoder.down_blocks.0.downsamplers.0.conv.weight",
+      "encoder.down_blocks.0.resnets.0.conv1.bias",
+      "encoder.down_blocks.0.resnets.0.conv1.weight",
+      "encoder.down_blocks.0.resnets.0.conv2.bias",
+      "encoder.down_blocks.0.resnets.0.conv2.weight",
+      "encoder.down_blocks.0.resnets.0.norm1.bias",
+      "encoder.down_blocks.0.resnets.0.norm1.weight",
+      "encoder.down_blocks.0.resnets.0.norm2.bias",
+      "encoder.down_blocks.0.resnets.0.norm2.weight",
+      "encoder.down_blocks.0.resnets.1.conv1.bias",
+      "encoder.down_blocks.0.resnets.1.conv1.weight",
+      "encoder.down_blocks.0.resnets.1.conv2.bias",
+      "encoder.down_blocks.0.resnets.1.conv2.weight",
+      "encoder.down_blocks.0.resnets.1.norm1.bias",
+      "encoder.down_blocks.0.resnets.1.norm1.weight",
+      "encoder.down_blocks.0.resnets.1.norm2.bias",
+      "encoder.down_blocks.0.resnets.1.norm2.weight",
+      "encoder.down_blocks.1.downsamplers.0.conv.bias",
+      "encoder.down_blocks.1.downsamplers.0.conv.weight",
+      "encoder.down_blocks.1.resnets.0.conv1.bias",
+      "encoder.down_blocks.1.resnets.0.conv1.weight",
+      "encoder.down_blocks.1.resnets.0.conv2.bias",
+      "encoder.down_blocks.1.resnets.0.conv2.weight",
+      "encoder.down_blocks.1.resnets.0.conv_shortcut.bias",
+      "encoder.down_blocks.1.resnets.0.conv_shortcut.weight",
+      "encoder.down_blocks.1.resnets.0.norm1.bias",
+      "encoder.down_blocks.1.resnets.0.norm1.weight",
+      "encoder.down_blocks.1.resnets.0.norm2.bias",
+      "encoder.down_blocks.1.resnets.0.norm2.weight",
+      "encoder.down_blocks.1.resnets.1.conv1.bias",
+      "encoder.down_blocks.1.resnets.1.conv1.weight",
+      "encoder.down_blocks.1.resnets.1.conv2.bias",
+      "encoder.down_blocks.1.resnets.1.conv2.weight",
+      "encoder.down_blocks.1.resnets.1.norm1.bias",
+      "encoder.down_blocks.1.resnets.1.norm1.weight",
+      "encoder.down_blocks.1.resnets.1.norm2.bias",
+      "encoder.down_blocks.1.resnets.1.norm2.weight",
+      "encoder.mid_block.attentions.0.group_norm.bias",
+      "encoder.mid_block.attentions.0.group_norm.weight",
+      "encoder.mid_block.attentions.0.to_k.bias",
+      "encoder.mid_block.attentions.0.to_k.weight",
+      "encoder.mid_block.attentions.0.to_out.0.bias",
+      "encoder.mid_block.attentions.0.to_out.0.weight",
+      "encoder.mid_block.attentions.0.to_q.bias",
+      "encoder.mid_block.attentions.0.to_q.weight",
+      "encoder.mid_block.attentions.0.to_v.bias",
+      "encoder.mid_block.attentions.0.to_v.weight",
+      "encoder.mid_block.resnets.0.conv1.bias",
+      "encoder.mid_block.resnets.0.conv1.weight",
+      "encoder.mid_block.resnets.0.conv2.bias",
+      "encoder.mid_block.resnets.0.conv2.weight",
+      "encoder.mid_block.resnets.0.norm1.bias",
+      "encoder.mid_block.resnets.0.norm1.weight",
+      "encoder.mid_block.resnets.0.norm2.bias",
+      "encoder.mid_block.resnets.0.norm2.weight",
+      "encoder.mid_block.resnets.1.conv1.bias",
+      "encoder.mid_block.resnets.1.conv1.weight",
+      "encoder.mid_block.resnets.1.conv2.bias",
+      "encoder.mid_block.resnets.1.conv2.weight",
+      "encoder.mid_block.resnets.1.norm1.bias",
+      "encoder.mid_block.resnets.1.norm1.weight",
+      "encoder.mid_block.resnets.1.norm2.bias",
+      "encoder.mid_block.resnets.1.norm2.weight",
+      "post_quant_conv.bias",
+      "post_quant_conv.weight",
+      "quant_conv.bias",
+      "quant_conv.weight"
+    ],
+    "metadata_keys": [
+      "format"
+    ],
+    "tensor_count": 251
+  }
+}
