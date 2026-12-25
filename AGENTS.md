@@ -118,8 +118,9 @@ must not (the shared layer), and lists the metadata still passed by CLI flag.
 Ports load the packs on the Hub and often pin a revision, so a pack's key names, dtypes
 and safetensors headers must not drift with the code.
 
-- `tests/parity/` proves that each recipe still reproduces the published headers, against
-  golden fixtures in `tests/fixtures/{published,upstream}/`. A diff under
+- `tests/parity/` proves that the recipes with a record in `tests/fixtures/published/` still
+  reproduce their published headers, starting from `tests/fixtures/upstream/`. The other
+  recipes have no such proof: compare the headers yourself before changing one. A diff under
   `tests/fixtures/published/` means a published pack changed: that only comes from a
   deliberate republish, never from a refactor.
 - After republishing a pack file: re-harvest its record with
@@ -147,11 +148,12 @@ uv run ruff format    # format
 uv run ty check       # type check (strict)
 ```
 
-`main` is branch-protected: changes go through PRs. CI runs lint, type, commitlint, and a macOS test job (pytest, then CLI smoke checks) gated by the `tests passed` check (see "CI and the macOS runner budget").
+`main` is branch-protected: changes go through PRs. CI runs lint, type, commitlint, and a macOS test job (pytest, then CLI smoke checks) gated by the `tests passed` check (see "CI and the macOS runner budget"). The lint job also runs `tests/test_docs_consistency.py`, on Linux without MLX, because docs-only PRs skip the macOS job.
 
 ### torch is an optional dependency
 
-CI installs `uv sync --extra dev` — **without** torch. Consequences:
+CI installs `uv sync --extra dev` — **without** torch — except for one step of the macOS
+job, which reruns with torch the test files containing `importorskip("torch")`. Consequences:
 
 - Keep the `# ty: ignore[unresolved-import]` on every `import torch`. They look
   unused locally (`ty` reports `unused-ignore-comment` once torch is installed
