@@ -1,9 +1,14 @@
 # Fixtures
 
-- `ltx_25_keys.json` — LTX-2.5 upstream keys, `scripts/harvest_ltx25_keys.py`.
+- `ltx_25_keys.json` — LTX-2.5 upstream keys, `scripts/harvest_ltx25_keys.py`. The repo
+  is gated: the header reads need an authorised HF login.
 - `published/<repo>.json` — golden records of OUR published packs (Tier 1 of the
   factorisation spec): reduced keys, dtype histogram, tensor_count per file. Harvested
-  2026-08-28 with `scripts/harvest_keys.py --repo dgrauet/<repo> --file ...`.
+  2026-08-28 with `scripts/harvest_keys.py --repo dgrauet/<repo> --file ...`; the
+  Direct3D-V3, VecShape, ERNIE-Image, Matrix-Game 4.0 and LTX records on 2026-12-25.
+  Unquantized packs only. Not covered: `taehv.safetensors` of `matrix-game-4.0-mlx`
+  (its upstream is a `.pth`, with no header to read remotely) and `ideogram-4` (no
+  pack on the Hub).
 - `upstream/<name>.json` — the same record for the UPSTREAM sources each component is
   converted from (Tier 2). Safetensors sources via `--repo`; pickled sources via
   `--torch <file> [--section KEY]` on a local download, then deleted. Sections used:
@@ -34,6 +39,21 @@
 Regenerate a record only when the upstream file or our published pack changes; a
 diff in `published/` means a published pack changed, which the factorisation must never
 cause.
+
+## `dtypes_by_pattern`
+
+`--by-pattern` adds the dtype histogram of every key pattern (all-digit segments replaced
+by `*`), counted over all tensors and not only the kept keys. `tests/parity/_harness.py`
+reads it to compare counts exactly in the cases the file-level histogram cannot express:
+
+- a file that holds several components, or keys the recipe filters out (`select_keys`):
+  the LTX checkpoints, the ERNIE text encoder and prompt enhancer;
+- a stored dtype that depends on the key (`key_dtype`): the VecShape DiT;
+- tensors written outside `process_component` (`added_tensors`): the LTX-2.3 VAE
+  statistics.
+
+Only upstream records need it: `vecshape.json`, `ernie-image-*.json`, `ltx-2.3.json` and
+`ltx_25_keys.json` have it.
 
 ## `keep()` reduction rule
 
