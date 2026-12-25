@@ -12,6 +12,10 @@ dot-separated path segments (indices, not digits embedded in a name like
 "t5_encoder" or "ssv2_probe") are all 0 or 1. Blocks 0 and 1 exhibit every
 naming pattern a repeated stack has.
 
+`--by-pattern` also records the dtype histogram of every key pattern (indices
+replaced by "*"), over all tensors. A parity test needs it to count exactly when
+a file holds several components, or when the stored dtype depends on the key.
+
 Maintenance tool, not a test: needs network access and an HF login.
 
     uv run python scripts/harvest_keys.py --repo Lightricks/LTX-2.5 \
@@ -35,6 +39,20 @@ from huggingface_hub.utils import build_hf_headers
 def keep(key: str) -> bool:
     """Whether this key survives index reduction: every all-digit path segment is 0 or 1."""
     return all(int(seg) <= 1 for seg in key.split(".") if seg.isdigit())
+
+
+def pattern(key: str) -> str:
+    """The key with every all-digit path segment replaced by "*"."""
+    return ".".join("*" if seg.isdigit() else seg for seg in key.split("."))
+
+
+def dtypes_by_pattern(header: dict) -> dict[str, dict[str, int]]:
+    """{pattern: {dtype: count}} over every tensor of the file, not only the kept keys."""
+    out: dict[str, dict[str, int]] = {}
+    for key, spec in header.items():
+        counts = out.setdefault(pattern(key), {})
+        counts[spec["dtype"]] = counts.get(spec["dtype"], 0) + 1
+    return out
 
 
 def read_header(repo: str, filename: str) -> dict:
@@ -85,7 +103,7 @@ def summarise(header: dict) -> dict:
     }
 
 
-def harvest(repo: str, files: list[str]) -> dict:
+def harvest(repo: str, files: list[str], *, by_pattern: bool = False) -> dict:
     """The fixture mapping for `files` in `repo` — same shape as ltx_25_keys.json."""
     out: dict = {}
     for filename in files:
@@ -93,6 +111,8 @@ def harvest(repo: str, files: list[str]) -> dict:
         metadata = header.pop("__metadata__", {}) or {}
         record = summarise(header)
         record["metadata_keys"] = sorted(metadata)
+        if by_pattern:
+            record["dtypes_by_pattern"] = dtypes_by_pattern(header)
         out[filename] = record
         print(f"{filename}: {record['tensor_count']} tensors -> {len(record['keys'])} kept")
     return out
@@ -133,19 +153,30 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--file", dest="files", action="append", default=[], help="repeatable: file in --repo"
     )
     parser.add_argument("--section", default=None, help="container key to drill into (--torch)")
+    parser.add_argument(
+        "--by-pattern",
+        action="store_true",
+        help="also record the dtype histogram of every key pattern (--repo)",
+    )
     parser.add_argument("--out", required=True, type=Path, help="fixture JSON to write")
     args = parser.parse_args(argv)
     if args.repo and not args.files:
         parser.error("--repo needs at least one --file")
+    if args.torch and args.by_pattern:
+        parser.error("--by-pattern only applies to --repo")
     return args
 
 
 def main() -> None:
     args = parse_args()
-    out = harvest_torch(args.torch, args.section) if args.torch else harvest(args.repo, args.files)
+    if args.torch:
+        out = harvest_torch(args.torch, args.section)
+    else:
+        out = harvest(args.repo, args.files, by_pattern=args.by_pattern)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as handle:
         json.dump(out, handle, indent=2, sort_keys=True)
+        handle.write("\n")
     print(f"\nwrote {args.out}")
 
 
