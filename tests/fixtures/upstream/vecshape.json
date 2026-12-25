@@ -3,6 +3,110 @@
     "dtypes": {
       "F32": 658
     },
+    "dtypes_by_pattern": {
+      "layers.*.cross_attn.key.weight": {
+        "F32": 25
+      },
+      "layers.*.cross_attn.key_norm.weight": {
+        "F32": 25
+      },
+      "layers.*.cross_attn.output.bias": {
+        "F32": 25
+      },
+      "layers.*.cross_attn.output.weight": {
+        "F32": 25
+      },
+      "layers.*.cross_attn.query.weight": {
+        "F32": 25
+      },
+      "layers.*.cross_attn.query_norm.weight": {
+        "F32": 25
+      },
+      "layers.*.cross_attn.value.weight": {
+        "F32": 25
+      },
+      "layers.*.ff.*.bias": {
+        "F32": 50
+      },
+      "layers.*.ff.*.weight": {
+        "F32": 50
+      },
+      "layers.*.norm0.bias": {
+        "F32": 25
+      },
+      "layers.*.norm0.weight": {
+        "F32": 25
+      },
+      "layers.*.norm1.bias": {
+        "F32": 25
+      },
+      "layers.*.norm1.weight": {
+        "F32": 25
+      },
+      "layers.*.norm2.bias": {
+        "F32": 25
+      },
+      "layers.*.norm2.weight": {
+        "F32": 25
+      },
+      "layers.*.self_attn.key.weight": {
+        "F32": 25
+      },
+      "layers.*.self_attn.key_norm.weight": {
+        "F32": 25
+      },
+      "layers.*.self_attn.output.bias": {
+        "F32": 25
+      },
+      "layers.*.self_attn.output.weight": {
+        "F32": 25
+      },
+      "layers.*.self_attn.query.weight": {
+        "F32": 25
+      },
+      "layers.*.self_attn.query_norm.weight": {
+        "F32": 25
+      },
+      "layers.*.self_attn.value.weight": {
+        "F32": 25
+      },
+      "layers.*.skip_linear.bias": {
+        "F32": 12
+      },
+      "layers.*.skip_linear.weight": {
+        "F32": 12
+      },
+      "layers.*.skip_norm.bias": {
+        "F32": 12
+      },
+      "layers.*.skip_norm.weight": {
+        "F32": 12
+      },
+      "out_proj.bias": {
+        "F32": 1
+      },
+      "out_proj.weight": {
+        "F32": 1
+      },
+      "output_norm.bias": {
+        "F32": 1
+      },
+      "output_norm.weight": {
+        "F32": 1
+      },
+      "t_embedder.mlp.*.bias": {
+        "F32": 2
+      },
+      "t_embedder.mlp.*.weight": {
+        "F32": 2
+      },
+      "x_embedder.bias": {
+        "F32": 1
+      },
+      "x_embedder.weight": {
+        "F32": 1
+      }
+    },
     "keys": [
       "layers.0.cross_attn.key.weight",
       "layers.0.cross_attn.key_norm.weight",
@@ -63,6 +167,113 @@
   "vae_decoder/model.safetensors": {
     "dtypes": {
       "F32": 326
+    },
+    "dtypes_by_pattern": {
+      "field.coordinate_input.bias": {
+        "F32": 1
+      },
+      "field.coordinate_input.weight": {
+        "F32": 1
+      },
+      "field.coordinate_norm.bias": {
+        "F32": 1
+      },
+      "field.coordinate_norm.weight": {
+        "F32": 1
+      },
+      "field.ff.*.bias": {
+        "F32": 2
+      },
+      "field.ff.*.weight": {
+        "F32": 2
+      },
+      "field.key_norm.bias": {
+        "F32": 1
+      },
+      "field.key_norm.weight": {
+        "F32": 1
+      },
+      "field.key_value.weight": {
+        "F32": 1
+      },
+      "field.norm0.bias": {
+        "F32": 1
+      },
+      "field.norm0.weight": {
+        "F32": 1
+      },
+      "field.norm1.bias": {
+        "F32": 1
+      },
+      "field.norm1.weight": {
+        "F32": 1
+      },
+      "field.outlayer.*.bias": {
+        "F32": 2
+      },
+      "field.outlayer.*.weight": {
+        "F32": 2
+      },
+      "field.output.bias": {
+        "F32": 1
+      },
+      "field.output.weight": {
+        "F32": 1
+      },
+      "field.query.weight": {
+        "F32": 1
+      },
+      "field.query_norm.bias": {
+        "F32": 1
+      },
+      "field.query_norm.weight": {
+        "F32": 1
+      },
+      "transformer.*.attention_norm.bias": {
+        "F32": 20
+      },
+      "transformer.*.attention_norm.weight": {
+        "F32": 20
+      },
+      "transformer.*.ff.*.bias": {
+        "F32": 40
+      },
+      "transformer.*.ff.*.weight": {
+        "F32": 40
+      },
+      "transformer.*.ff_norm.bias": {
+        "F32": 20
+      },
+      "transformer.*.ff_norm.weight": {
+        "F32": 20
+      },
+      "transformer.*.key_norm.bias": {
+        "F32": 20
+      },
+      "transformer.*.key_norm.weight": {
+        "F32": 20
+      },
+      "transformer.*.output.bias": {
+        "F32": 20
+      },
+      "transformer.*.output.weight": {
+        "F32": 20
+      },
+      "transformer.*.packed.weight": {
+        "F32": 20
+      },
+      "transformer.*.query_norm.bias": {
+        "F32": 20
+      },
+      "transformer.*.query_norm.weight": {
+        "F32": 20
+      },
+      "x_embedder.bias": {
+        "F32": 1
+      },
+      "x_embedder.weight": {
+        "F32": 1
+      }
     },
     "keys": [
       "field.coordinate_input.bias",

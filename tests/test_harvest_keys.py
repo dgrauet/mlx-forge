@@ -57,6 +57,28 @@ def test_harvest_produces_the_fixture_shape(monkeypatch):
     }
 
 
+def test_by_pattern_counts_every_tensor(monkeypatch):
+    m = _load()
+    header = {
+        "__metadata__": {},
+        "blocks.0.w": {"dtype": "BF16"},
+        "blocks.7.w": {"dtype": "BF16"},
+        "blocks.7.norm": {"dtype": "F32"},
+        "t5_encoder.w": {"dtype": "F32"},
+    }
+    monkeypatch.setattr(m, "read_header", lambda repo, filename: dict(header))
+
+    record = m.harvest("acme/model", ["a.safetensors"], by_pattern=True)["a.safetensors"]
+
+    # blocks.7.norm is outside the reduced keys and still counted.
+    assert record["keys"] == ["blocks.0.w", "t5_encoder.w"]
+    assert record["dtypes_by_pattern"] == {
+        "blocks.*.w": {"BF16": 2},
+        "blocks.*.norm": {"F32": 1},
+        "t5_encoder.w": {"F32": 1},
+    }
+
+
 def test_cli_requires_repo_file_and_out():
     m = _load()
     import pytest
