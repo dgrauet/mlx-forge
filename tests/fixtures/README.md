@@ -6,9 +6,7 @@
   factorisation spec): reduced keys, dtype histogram, tensor_count per file. Harvested
   2026-08-28 with `scripts/harvest_keys.py --repo dgrauet/<repo> --file ...`; the
   Direct3D-V3, VecShape, ERNIE-Image, Matrix-Game 4.0 and LTX records on 2026-12-25.
-  Unquantized packs only. Not covered: `taehv.safetensors` of `matrix-game-4.0-mlx`
-  (its upstream is a `.pth`, with no header to read remotely) and `ideogram-4` (no
-  pack on the Hub).
+  Unquantized packs only. Not covered: `ideogram-4` (no pack on the Hub).
 - `upstream/<name>.json` — the same record for the UPSTREAM sources each component is
   converted from (Tier 2). Safetensors sources via `--repo`; pickled sources via
   `--torch <file> [--section KEY]` on a local download, then deleted. Sections used:
@@ -23,6 +21,11 @@
     both were harvested with a 3-line one-off that drills `ckpt["state_dict"]["gen_model"]`
     and feeds it to `summarise()` — matches `_extract_state_dict`'s recursive unwrap in
     `matrix_game_3_0.py`).
+  - matrix-game 4.0 `base/taew2_2.pth` → no section (flat state dict). This record and
+    `taehv.safetensors` in `published/matrix-game-4.0-mlx.json` hold all 128 keys, not
+    the reduced ones: the recipe must keep every `nn.Sequential` index, and `keep()`
+    would leave 4 keys. Harvested with a one-off that sets `"keys"` to the full list
+    after `summarise()`.
   - vjepa 2.0 `vitl.pt` → `target_encoder` / `predictor`.
   - vjepa 2.1 `vjepa2_1_vitl_dist_vitG_384.pt` → `ema_encoder` / `predictor`.
   - vjepa 2.0 probes (`ssv2-vitl.pt`, `diving48-vitl.pt`, `ek100-vitl.pt`) → no

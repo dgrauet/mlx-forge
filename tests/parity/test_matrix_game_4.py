@@ -1,8 +1,4 @@
-"""Matrix-Game 4.0's three scene DiTs.
-
-The pack's fourth file, taehv.safetensors, is not covered: upstream ships it as a .pth,
-which has no header to read remotely, so there is no upstream record to start from.
-"""
+"""Matrix-Game 4.0's three scene DiTs and its TAEHV codec."""
 
 import json
 
@@ -37,6 +33,18 @@ TABLE = [
         complete_upstream_keys=complete_dit_upstream_keys,
     )
     for scene, folder in mg4.SCENES.items()
+] + [
+    # Both records hold all 128 keys: the Sequential indices must survive unchanged.
+    ComponentParity(
+        "matrix-game-4.0",
+        "taehv",
+        "upstream/matrix-game-4-taehv.json",
+        mg4.TAEHV_FILE,
+        "published/matrix-game-4.0-mlx.json",
+        "taehv.safetensors",
+        mg4.sanitize_taehv_key,
+        "taehv",
+    )
 ]
 
 
