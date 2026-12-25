@@ -102,6 +102,6 @@ Upstream's *code* repository additionally carries a `NOTICE`: the region attenti
 
 Only Linear weights inside `dit.layers.N`: self- and cross-attention `query` / `key` / `value` / `output`, both feed-forward Linears and `skip_linear` — about 98% of the DiT's parameters. The latent and timestep embedders, the output projection and the norms keep their dtype.
 
-The VAE decoder is never quantized: it is a sixth of the pack, and its field head selects keys by top-k over attention correlations, with nothing downstream to absorb the error.
+The VAE decoder is never quantized: it is about a quarter of the unquantized pack, and its field head selects keys by top-k over attention correlations, with nothing downstream to absorb the error.
 
 The scope is unvalidated against a reference: no quantized pack has been compared with upstream's output yet.

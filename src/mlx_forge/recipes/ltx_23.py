@@ -29,6 +29,7 @@ from ..convert import (
     load_safetensors,
     print_output_summary,
     process_component,
+    quantization_manifest_fields,
     quantize_component,
     write_split_model,
 )
@@ -940,9 +941,9 @@ def convert(args) -> None:
                 output_dir, variant=variant, bits=args.bits, group_size=args.group_size
             )
 
-        split_info["quantized"] = True
-        split_info["quantization_bits"] = args.bits
-        split_info["quantization_group_size"] = args.group_size
+        split_info.update(
+            quantization_manifest_fields(quantized=True, bits=args.bits, group_size=args.group_size)
+        )
         write_split_model(output_dir, split_info)
 
         print("\nFinal files after quantization:")

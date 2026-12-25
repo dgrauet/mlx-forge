@@ -28,7 +28,7 @@ mlx-forge validate matrix-game-4.0 models/matrix-game-4.0-mlx
 |------|---------|-------------|
 | `--output` | `models/matrix-game-4.0-mlx[-q<bits>]` | Output directory |
 | `--quantize` | off | Quantize the three scene DiTs after conversion |
-| `--bits` | `8` | Quantization bits (`4` or `8`) |
+| `--bits` | `8` | Quantization bits (`4`, `5`, `6` or `8`) |
 | `--group-size` | `64` | Quantization group size |
 | `--dry-run` | off | Preview plan without downloading or writing |
 

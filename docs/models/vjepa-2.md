@@ -66,7 +66,7 @@ mlx-forge convert vjepa-2.1-vitl --source ~/weights/vjepa2_1_vitl_dist_vitG_384.
 | `--source` | *(required)* | Path to `vjepa2_1_vitl_dist_vitG_384.pt` |
 | `--output` | `models/vjepa-2.1-vitl-mlx[-q<bits>]` | Output directory |
 | `--quantize` | off | Quantize encoder + predictor block Linear weights |
-| `--bits` | `8` | Quantization bits (`4` or `8`) |
+| `--bits` | `8` | Quantization bits (`4`, `5`, `6` or `8`) |
 | `--group-size` | `64` | Quantization group size |
 | `--dry-run` | off | Preview conversion plan without writing |
 
@@ -80,7 +80,7 @@ mlx-forge convert vjepa-2.1-vitl --source ~/weights/vjepa2_1_vitl_dist_vitG_384.
 | `--ek100-source` | *(optional)* | Path to the Epic-Kitchens-100 probe |
 | `--output` | `models/vjepa-2.0-vitl-mlx[-q<bits>]` | Output directory |
 | `--quantize` | off | Quantize encoder/predictor/probe block Linear weights |
-| `--bits` | `8` | Quantization bits (`4` or `8`) |
+| `--bits` | `8` | Quantization bits (`4`, `5`, `6` or `8`) |
 | `--group-size` | `64` | Quantization group size |
 | `--dry-run` | off | Preview conversion plan without writing |
 

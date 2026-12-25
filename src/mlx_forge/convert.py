@@ -796,7 +796,7 @@ def quantize_component(
         output_dir: Directory containing the component safetensors file.
         component_name: Name of the component (e.g. "text_model"), used in the
             progress output and to derive the filename.
-        bits: Quantization bits (4 or 8).
+        bits: Quantization bits (4, 5, 6 or 8).
         group_size: Quantization group size.
         should_quantize: Predicate deciding which weights to quantize.
         filename: Override for `{component_name}.safetensors`, for recipes

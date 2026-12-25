@@ -166,7 +166,7 @@ def should_quantize(key: str, weight: mx.array) -> bool:
     """Quantize only Linear weights inside the DiT layers.
 
     Keys arrive prefixed with their component ("dit.layers.0..."). The VAE
-    decoder is left alone: it is a sixth of the pack, and its field head picks
+    decoder is left alone: it is a quarter of the pack, and its field head picks
     keys by top-k over attention correlations, with nothing downstream to
     absorb quantization error.
     """

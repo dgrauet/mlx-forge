@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import re
 
 import pytest
 
 from mlx_forge.convert import add_common_convert_args, load_torch_state_dict
 from mlx_forge.recipes import AVAILABLE_RECIPES
-
-torch = pytest.importorskip("torch")
 
 RECIPE_NAMES = sorted(AVAILABLE_RECIPES)
 
@@ -82,50 +81,62 @@ def test_every_recipe_exposes_the_common_block(recipe_name: str):
     bits = next(a for a in parser._actions if a.dest == "bits")
     assert bits.choices == [4, 5, 6, 8]
 
+    # --bits lists the widths; repeating them in this help goes stale.
+    quantize = next(a for a in parser._actions if a.dest == "quantize")
+    assert not re.search(r"int\d", quantize.help or "")
+
 
 class TestLoadTorchStateDict:
-    def _write(self, tmp_path, obj, name="ckpt.pt"):
-        path = tmp_path / name
-        torch.save(obj, str(path))
-        return path
+    @pytest.fixture
+    def torch(self):
+        return pytest.importorskip("torch")
 
-    def test_round_trip(self, tmp_path):
-        path = self._write(tmp_path, {"a": torch.ones(2, 3)})
+    @pytest.fixture
+    def write(self, torch, tmp_path):
+        def _write(obj, name="ckpt.pt"):
+            path = tmp_path / name
+            torch.save(obj, str(path))
+            return path
+
+        return _write
+
+    def test_round_trip(self, torch, write):
+        path = write({"a": torch.ones(2, 3)})
         state = load_torch_state_dict(path)
         assert list(state) == ["a"]
         assert state["a"].shape == (2, 3)
 
-    def test_mmap_round_trip(self, tmp_path):
-        path = self._write(tmp_path, {"a": torch.ones(4)})
+    def test_mmap_round_trip(self, torch, write):
+        path = write({"a": torch.ones(4)})
         state = load_torch_state_dict(path, mmap=True)
         assert state["a"].sum().item() == 4.0
 
-    def test_nested_containers_survive(self, tmp_path):
+    def test_nested_containers_survive(self, torch, write):
         """Recipes unwrap containers themselves — the loader must not flatten."""
-        path = self._write(tmp_path, {"target_encoder": {"w": torch.zeros(2)}, "epoch": 3})
+        path = write({"target_encoder": {"w": torch.zeros(2)}, "epoch": 3})
         state = load_torch_state_dict(path)
         assert state["epoch"] == 3
         assert "w" in state["target_encoder"]
 
-    def test_weights_only_true_rejects_pickled_objects(self, tmp_path):
+    def test_weights_only_true_rejects_pickled_objects(self, write):
         """The safe default must refuse a checkpoint carrying arbitrary objects."""
-        path = self._write(tmp_path, {"cfg": argparse.Namespace(x=1)})
+        path = write({"cfg": argparse.Namespace(x=1)})
         with pytest.raises(Exception):  # noqa: B017 - torch raises its own UnpicklingError
             load_torch_state_dict(path)
 
-    def test_weights_only_false_accepts_them(self, tmp_path):
+    def test_weights_only_false_accepts_them(self, write):
         """The vjepa-2.1 path: opt in explicitly for a trusted checkpoint."""
-        path = self._write(tmp_path, {"cfg": argparse.Namespace(x=1)})
+        path = write({"cfg": argparse.Namespace(x=1)})
         state = load_torch_state_dict(path, weights_only=False)
         assert state["cfg"].x == 1
 
-    def test_label_is_printed(self, tmp_path, capsys):
-        path = self._write(tmp_path, {"a": torch.ones(1)})
+    def test_label_is_printed(self, torch, write, capsys):
+        path = write({"a": torch.ones(1)})
         load_torch_state_dict(path, label="encoder from vitl.pt")
         assert "encoder from vitl.pt" in capsys.readouterr().out
 
-    def test_missing_torch_exits_with_install_hint(self, tmp_path, monkeypatch):
-        path = self._write(tmp_path, {"a": torch.ones(1)})
+    def test_missing_torch_exits_with_install_hint(self, torch, write, monkeypatch):
+        path = write({"a": torch.ones(1)})
         real_import = __builtins__["__import__"] if isinstance(__builtins__, dict) else __import__
 
         def fake_import(name, *a, **kw):

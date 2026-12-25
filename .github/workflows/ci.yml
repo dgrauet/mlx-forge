@@ -55,6 +55,10 @@ jobs:
       - run: uv sync --extra dev
       - run: uv run ruff check src/ tests/
       - run: uv run ruff format --check src/ tests/
+      # Docs-only pull requests skip the macOS jobs, so the tests that read the docs run
+      # here too. conftest.py imports MLX, which does not load on this runner.
+      - name: Check the docs
+        run: uv run pytest --noconftest tests/test_docs_consistency.py
 
   type:
     # ty check is now blocking — baseline cleared 2026-05-01 (5 → 0).
@@ -80,6 +84,14 @@ jobs:
         with:
           enable-cache: true
       - run: uv run --extra dev --python ${{ matrix.python-version }} pytest tests/ -v
+      # The suite above runs without torch, like a default install. Run the files that
+      # skip themselves for that reason once more, with it.
+      - name: Run the tests that need torch
+        env:
+          PY: ${{ matrix.python-version }}
+        run: |
+          files=$(grep -l 'importorskip("torch")' tests/*.py)
+          uv run --extra dev --extra torch --python "$PY" pytest $files -v
       # CLI smoke checks, in the same job so a PR needs a single macOS runner.
       - name: Verify CLI entry point
         env:

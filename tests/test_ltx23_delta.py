@@ -93,6 +93,33 @@ class TestSkipSharedConvertEffect:
         assert "delta" not in split or split["delta"] is False
 
 
+class TestQuantizationRecord:
+    def _split_info(self, tmp_path: Path, **overrides) -> dict:
+        from mlx_forge.recipes import ltx_23
+
+        args = _make_convert_args(tmp_path, **overrides)
+        converted = ({"model_version": "2.3.0", "embedded_config": {}}, True, 0)
+        with (
+            patch.object(ltx_23, "_convert_variant", return_value=converted),
+            patch.object(ltx_23, "quantize_transformer"),
+        ):
+            ltx_23.convert(args)
+        return json.loads((tmp_path / "split_model.json").read_text())
+
+    def test_quantized_manifest_records_bits_and_group_size(self, tmp_path):
+        split = self._split_info(tmp_path, quantize=True, bits=6, group_size=32)
+        assert list(split.items())[-3:] == [
+            ("quantized", True),
+            ("quantization_bits", 6),
+            ("quantization_group_size", 32),
+        ]
+
+    def test_unquantized_manifest_has_no_quantization_keys(self, tmp_path):
+        """The published bf16 pack has none, not even `"quantized": false`."""
+        split = self._split_info(tmp_path)
+        assert not {"quantized", "quantization_bits", "quantization_group_size"} & set(split)
+
+
 class TestValidateDeltaMode:
     def _write_minimal_split(self, dir: Path, *, delta: bool, variants: list[str]) -> None:
         split: dict[str, Any] = {

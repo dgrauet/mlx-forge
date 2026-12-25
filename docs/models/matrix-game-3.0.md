@@ -34,7 +34,7 @@ mlx-forge validate matrix-game-3.0 models/matrix-game-3.0-mlx
 | `--vae-checkpoint` | *(download)* | Path to local Wan2.2 VAE `.pth` (skips download) |
 | `--output` | `models/matrix-game-3.0-mlx[-q<bits>]` | Output directory |
 | `--quantize` | off | Quantize both DiT variants after conversion |
-| `--bits` | `8` | Quantization bits (`4` or `8`) |
+| `--bits` | `8` | Quantization bits (`4`, `5`, `6` or `8`) |
 | `--group-size` | `64` | Quantization group size |
 | `--dry-run` | off | Preview plan without downloading or writing |
 | `--skip-tokenizer` | off | Skip copying tokenizer files |
